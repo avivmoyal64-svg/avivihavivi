@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/home/claude/work')
+from photokit import *
+img=load('yaroslav-amosov')
+TW,TH=134,170
+s0=(12,414); s1=(170,414)
+GA=(130,200,40); RA=(225,30,30)
+face=grey_rgba(face_local('ian-garry',crop=(35,0,285,250)))
+t=make_tile(img,s0,TW,TH,(5,4,129,149),(35,133,97,170),(39,137,93,166),face,'TKO',30,face_scale=1.45,face_top=0.0,bgcols=[7,TW-8])
+src=img.copy(); alv=src.crop((s0[0],s0[1],s0[0]+TW,s0[1]+TH))
+inpaint_box(img,(0,586,165,620),dil=7)
+mk=Image.new('L',(TW,TH),0); dm=ImageDraw.Draw(mk); dm.rectangle([0,0,TW-1,151],fill=255); dm.rectangle([35,133,96,169],fill=255)
+img.paste(t,s0,mk); img.paste(alv,s1,mk)
+draw_name(img,(s0[0]-10,s0[1]+TH+4,s0[0]+TW+10,s0[1]+TH+32),'L',RA,'GARRY',size=24,stroke=0,gap=6,ncolor=(242,242,242))
+draw_name(img,(s1[0]-10,s1[1]+TH+4,s1[0]+TW+10,s1[1]+TH+32),'W',GA,'ALVAREZ',size=24,stroke=2,gap=6,ncolor=(242,242,242))
+img.save('/home/claude/work/out_yaroslav-amosov.jpg',quality=92)
