@@ -8,7 +8,7 @@
   var END = 1797163200000; // 2026-12-13T12:00:00Z
   if (Date.now() >= END) return;
   var root = document.documentElement;
-  root.dataset.ev = "ufc335";
+  if (root.dataset.ev !== "xmas") root.dataset.ev = "ufc335";
   var reduce = false;
   var onPage = function () { try { return typeof anyPage === "function" && anyPage(); } catch (e) { return false; } };
   try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -126,7 +126,7 @@
   setInterval(function () {
     if (!unlocked) return;
     var b = document.getElementById("vgm");
-    if (Date.now() >= END) { stop(); if (b) b.remove(); delete root.dataset.ev; return; }
+    if (Date.now() >= END) { stop(); if (b) b.remove(); if (root.dataset.ev === "ufc335") delete root.dataset.ev; return; }
     if (want()) start(); else stop();
   }, 500);
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (unlocked && want()) start(); });
