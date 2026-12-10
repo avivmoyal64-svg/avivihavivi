@@ -22,7 +22,7 @@ The owner reviews every picture before anything is pushed.
      canvas) when the grid is full. See `rebuild()` and the examples
      (`examples/do_*.py`, one per fighter already done).
    - **Opponent faces:** `face_local(slug)` cuts the opponent's headshot
-     out of the base64 `pic` in `index.html`. Extract the pics first with the snippet below.
+     out of the site headshot in `p/<slug>.webp`. Copy the pics first with the snippet below.
      For opponents without a profile, use ESPN or ufc.com headshots fetched in a browser.
      Shell network access is blocked.
    - **Colours:** follow each picture's own style. If its losses show the
@@ -41,13 +41,10 @@ The owner reviews every picture before anything is pushed.
 5. **Publish** only after approval. Copy the files into `r/`, commit, and push
    to `main` (Vercel deploys automatically).
 
-Extract embedded headshots:
+Site headshots live in `p/<slug>.webp` (they used to be base64 inside `index.html`). Copy them for `face_local`:
 
-```python
-import re,base64
-s=open('index.html').read()
-for m in re.finditer(r'"res": "r/([^"]+)\.jpg", "pic": "data:image/webp;base64,([A-Za-z0-9+/=]+)"',s):
-    open(f'pics/{m.group(1)}.webp','wb').write(base64.b64decode(m.group(2)))
+```bash
+mkdir -p /home/claude/work/pics && cp p/*.webp /home/claude/work/pics/
 ```
 
 `tilekit.py` expects `W='/home/claude/work/'` (work folder) and

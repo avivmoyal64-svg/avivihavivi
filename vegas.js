@@ -86,8 +86,8 @@
     if (playing) return;
     player(); playing = true; btn();
     var pr = au.play();
-    if (pr && pr.catch) pr.catch(function () { playing = false; btn(); });
-    fade(VOL, 300);
+    if (pr && pr.catch) pr.catch(function () { playing = false; unlocked = false; btn(); });
+    fade(VOL, 150);
   }
   function stop() {
     if (!playing) return;
@@ -95,11 +95,11 @@
     fade(0, 400, function () { if (!playing) try { au.pause(); } catch (e) {} });
   }
   var unlocked = false;
+  // any tap/click/key starts the music if it is not playing yet (browsers only allow sound after one)
   function firstTouch(e) {
-    if (unlocked) return;
+    if (playing) return;
     if (e && e.target && e.target.closest && e.target.closest("#vgm")) return; // the mute button handles itself
-    unlocked = true;
-    if (want()) start();
+    if (want()) { unlocked = true; start(); }
   }
   function btn() {
     var b = document.getElementById("vgm");
@@ -130,7 +130,7 @@
     if (want()) start(); else stop();
   }, 500);
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (unlocked && want()) start(); });
-  ["pointerdown", "keydown", "touchend"].forEach(function (ev) { addEventListener(ev, firstTouch, { capture: true, passive: true }); });
+  ["pointerdown", "pointerup", "keydown", "touchend", "click"].forEach(function (ev) { addEventListener(ev, firstTouch, { capture: true, passive: true }); });
 
   // the falling chips/cards show over every page (picks, scoreboard, shop, ...) but not during games
   setInterval(function () {
@@ -140,7 +140,13 @@
   }, 400);
   function init() { sign(); floaters(); mkBtn(); }
   // start buffering the song a few seconds after the page has loaded (after the fight data), so it plays instantly on the first tap
-  function warm() { if (MUTED) return; try { player().load(); } catch (e) {} }
-  addEventListener("load", function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(warm); else warm(); }, 3500); });
+  // start downloading the song right away and try to play it without a tap
+  // (works where the browser allows it, e.g. returning visitors on desktop Chrome); otherwise the first tap starts it instantly
+  function warm() {
+    if (MUTED || playing) return;
+    try { player().load(); } catch (e) {}
+    if (want()) { unlocked = true; start(); }
+  }
+  setTimeout(warm, 600);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
