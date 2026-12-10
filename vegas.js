@@ -60,132 +60,125 @@
     document.body.appendChild(f);
   }
 
-  /* ---------- music: an original Rat-Pack style big-band swing tune in B-flat ----------
-     Swung eighths, walking bass, ride cymbal, Charleston piano comping, muted trumpet lead,
-     a brass section that shouts the bridge, and a slot-machine jackpot at the end of each chorus. */
+  /* ---------- music: an original electro-swing track (Vegas brass on a pool-party house beat) ----------
+     124 BPM, swung 16ths, punchy kick + clap, side-chained bouncy bass and house piano, a big brass hook,
+     a breakdown with a riser and snare roll, and slot-machine dings. 32-bar loop in G minor. */
   var ac = null, master = null, playing = false, timer = null, step = 0, nextT = 0, t0 = 0;
   var MUTED = false;
   try { MUTED = localStorage.getItem("ufcvgm") === "1"; } catch (e) {}
-  var BPM = 144, BEAT = 60 / BPM, BAR = BEAT * 4, SW = 2 / 3;   // swing: long-short eighths (2:1)
+  var BPM = 124, BEAT = 60 / BPM, S = BEAT / 4, BAR = BEAT * 4, SWING = 0.16; // late off-16ths = groove
   var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
-  // form A A B A, one chord per bar (16 bars a chorus)
-  var CHORD = {
-    I: [62, 65, 67, 70], vi: [58, 62, 65, 67], ii: [60, 63, 67, 70], V: [57, 60, 63, 65],
-    IV: [58, 60, 63, 67], dim: [58, 61, 64, 67], If: [58, 62, 65, 70]
-  };
-  var A = ["I", "vi", "ii", "V"], Bs = ["IV", "dim", "If", "V"];
-  var FORM = A.concat(A, Bs, A);
-  var WALK = {
-    I: [46, 50, 53, 44], vi: [43, 46, 50, 49], ii: [48, 51, 55, 42], V: [41, 45, 48, 47],
-    IV: [51, 48, 46, 53], dim: [52, 49, 46, 42], If: [41, 46, 50, 40]
-  };
-  // trumpet melody, 8 swung eighths per bar (0 = rest)
-  var MEL_A1 = [[70, 0, 74, 77, 0, 79, 77, 0], [74, 0, 0, 0, 0, 70, 72, 74], [75, 0, 74, 72, 0, 70, 67, 0], [69, 0, 0, 72, 0, 0, 0, 0]];
-  var MEL_A2 = [[70, 0, 74, 77, 0, 79, 82, 0], [81, 0, 79, 77, 0, 74, 72, 74], [75, 0, 77, 75, 0, 72, 69, 0], [70, 0, 0, 0, 0, 0, 0, 0]];
-  var noiseBuf = null, rev = null, horn = null, trp = null;
+  var CH = [[62, 65, 67, 70], [63, 67, 70, 74], [60, 63, 67, 70], [62, 66, 69, 72]]; // Gm7  Ebmaj7  Cm7  D7
+  var ROOT = [43, 39, 36, 38];
+  // brass hook, 4 bars x 16 sixteenths: [pos, midi, length in 16ths]
+  var HOOK = [
+    [[0, 67, 2], [3, 70, 2], [6, 72, 2], [8, 73, 1], [10, 74, 3], [14, 70, 1]],
+    [[0, 77, 2], [2, 74, 2], [4, 72, 2], [6, 70, 2], [8, 67, 6]],
+    [[0, 72, 2], [3, 75, 2], [6, 77, 2], [8, 78, 1], [10, 79, 3], [14, 75, 1]],
+    [[0, 81, 2], [2, 78, 2], [4, 74, 2], [6, 72, 2], [8, 69, 3], [12, 66, 2], [14, 67, 2]]
+  ];
+  var noiseBuf = null, rev = null, horn = null, duck = null, music = null;
 
-  function envGain(t, a, peak, len, r) {
-    var g = ac.createGain();
+  function eg(t, a, peak, len, r) {
+    var g = ac.createGain(), h = t + Math.max(a, len);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a);
-    g.gain.setValueAtTime(peak, t + Math.max(a, len)); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a, len) + r);
+    g.gain.setValueAtTime(peak, h); g.gain.exponentialRampToValueAtTime(0.0001, h + r);
     return g;
   }
-  function tone(type, f, t, len, vol, a, r, dest, detune) {
-    var o = ac.createOscillator(); o.type = type; o.frequency.value = f; if (detune) o.detune.value = detune;
-    var g = envGain(t, a, vol, len, r); o.connect(g); g.connect(dest); o.start(t); o.stop(t + len + r + 0.05); return o;
+  function tone(type, f, t, len, vol, a, r, dest, det) {
+    var o = ac.createOscillator(); o.type = type; o.frequency.value = f; if (det) o.detune.value = det;
+    var g = eg(t, a, vol, len, r); o.connect(g); g.connect(dest); o.start(t); o.stop(t + len + r + 0.05);
   }
-  function noise(t, len, vol, type, f, q, dest) {
+  function noise(t, len, vol, type, f, q, dest, a) {
     var s = ac.createBufferSource(); s.buffer = noiseBuf;
     var fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; if (q) fl.Q.value = q;
-    var g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
-    s.connect(fl); fl.connect(g); g.connect(dest || master); s.start(t); s.stop(t + len + 0.02);
+    var g = ac.createGain(); g.gain.setValueAtTime(a ? 0.0001 : vol, t); if (a) g.gain.exponentialRampToValueAtTime(vol, t + a);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (a || 0) + len);
+    s.connect(fl); fl.connect(g); g.connect(dest || master); s.start(t, Math.random() * 0.5); s.stop(t + (a || 0) + len + 0.02);
+    return fl;
   }
-  // upright bass: sine + a little triangle, plucked
-  function bass(m, t) { tone("sine", hz(m), t, BEAT * 0.55, 0.42, 0.006, 0.18, master); tone("triangle", hz(m), t, BEAT * 0.25, 0.12, 0.004, 0.12, master); }
-  // piano-ish stab
-  function piano(ns, t, len, vol) { ns.forEach(function (n) { tone("triangle", hz(n), t, len, vol, 0.004, 0.35, rev); tone("sine", hz(n + 12), t, len * 0.5, vol * 0.35, 0.003, 0.2, rev); }); }
-  // brass section: detuned saws through a filter that opens on the attack (the "blat")
-  function brass(ns, t, len, vol, fall) {
-    ns.forEach(function (n, i) {
-      [-7, 7].forEach(function (dt) {
-        var o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(hz(n + 12), t); o.detune.value = dt;
-        if (fall) o.frequency.exponentialRampToValueAtTime(hz(n + 12) * 0.7, t + len + 0.25);
-        var f = ac.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 3;
-        f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(3200, t + 0.05); f.frequency.exponentialRampToValueAtTime(1300, t + len);
-        var g = envGain(t, 0.02, vol, len, fall ? 0.3 : 0.09);
-        o.connect(f); f.connect(g); g.connect(horn); o.start(t); o.stop(t + len + 0.5);
-      });
+  function kick(t) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(165, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+    g.gain.setValueAtTime(1.0, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.45);
+    noise(t, 0.012, 0.35, "highpass", 3000);                      // click
+    // side-chain: everything on the music bus ducks under the kick
+    duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(0.25, t); duck.gain.linearRampToValueAtTime(1, t + 0.2);
+  }
+  function clap(t, v) { [0, 0.011, 0.022].forEach(function (d) { noise(t + d, 0.05, v * 0.7, "bandpass", 1300, 0.9); }); noise(t + 0.03, 0.2, v * 0.5, "bandpass", 1600, 0.7, rev); }
+  function hat(t, v, open) { noise(t, open ? 0.22 : 0.04, v, "highpass", 8000); }
+  function bassN(m, t, len) {
+    var o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(m);
+    var f = ac.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 6; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(220, t + len);
+    var g = eg(t, 0.004, 0.32, len, 0.04); o.connect(f); f.connect(g); g.connect(music); o.start(t); o.stop(t + len + 0.1);
+    tone("sine", hz(m), t, len, 0.3, 0.004, 0.04, music);
+  }
+  function piano(ns, t, len, vol) { ns.forEach(function (n) { tone("triangle", hz(n), t, len, vol, 0.003, 0.22, music); tone("square", hz(n + 12), t, len * 0.4, vol * 0.18, 0.002, 0.12, music); }); }
+  function brass(m, t, len, vol, fall) {
+    [-9, 0, 9].forEach(function (dt) {
+      var o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(hz(m), t); o.detune.value = dt;
+      if (fall) o.frequency.exponentialRampToValueAtTime(hz(m) * 0.75, t + len + 0.2);
+      var f = ac.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 2.5;
+      f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(4200, t + 0.04); f.frequency.exponentialRampToValueAtTime(1600, t + Math.max(len, 0.08));
+      var g = eg(t, 0.015, vol, len, fall ? 0.25 : 0.06); o.connect(f); f.connect(g); g.connect(horn); o.start(t); o.stop(t + len + 0.4);
     });
   }
-  // muted trumpet: saw + square, nasal band-pass, delayed vibrato
-  function trumpet(m, t, len) {
-    var o = ac.createOscillator(), o2 = ac.createOscillator(); o.type = "sawtooth"; o2.type = "square";
-    o.frequency.value = hz(m); o2.frequency.value = hz(m); o2.detune.value = 5;
-    var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 5.6; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(hz(m) * 0.012, t + Math.min(len, 0.35));
-    lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
-    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1400; bp.Q.value = 1.6;
-    var g = envGain(t, 0.03, 0.2, len, 0.12), g2 = ac.createGain(); g2.gain.value = 0.35;
-    o.connect(bp); o2.connect(g2); g2.connect(bp); bp.connect(g); g.connect(trp);
-    [o, o2, lfo].forEach(function (x) { x.start(t); x.stop(t + len + 0.2); });
-  }
-  function ride(t, v) { noise(t, 0.35, v, "bandpass", 7800, 1.2); tone("sine", 5200, t, 0.01, v * 0.12, 0.001, 0.25, master); }
-  function kick(t) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.1); g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3); }
-  function coin(t, m) { tone("square", hz(m), t, 0.05, 0.05, 0.001, 0.12, rev); tone("sine", hz(m + 7), t + 0.05, 0.05, 0.05, 0.001, 0.25, rev); }
+  function coin(t, m) { tone("square", hz(m), t, 0.04, 0.045, 0.001, 0.1, rev); tone("sine", hz(m + 7), t + 0.045, 0.05, 0.05, 0.001, 0.3, rev); }
 
   function setup() {
     var C = window.AudioContext || window.webkitAudioContext;
     if (!C) return false;
     ac = new C();
     master = ac.createGain(); master.gain.value = 0;
-    var comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3;
+    var comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = 0.003;
     master.connect(comp); comp.connect(ac.destination);
-    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
     var ch = noiseBuf.getChannelData(0); for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
-    // small "showroom" reverb: a decaying noise impulse
-    var len = Math.floor(ac.sampleRate * 1.6), ir = ac.createBuffer(2, len, ac.sampleRate);
-    for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len, 3); }
-    var cv = ac.createConvolver(); cv.buffer = ir; var wet = ac.createGain(); wet.gain.value = 0.22; cv.connect(wet); wet.connect(master);
+    var len = Math.floor(ac.sampleRate * 1.4), ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var j = 0; j < len; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len, 3.5); }
+    var cv = ac.createConvolver(); cv.buffer = ir; var wet = ac.createGain(); wet.gain.value = 0.25; cv.connect(wet); wet.connect(master);
     rev = ac.createGain(); rev.connect(master); rev.connect(cv);
-    horn = ac.createGain(); horn.gain.value = 1; horn.connect(master); horn.connect(cv);
-    trp = ac.createGain(); trp.gain.value = 1; trp.connect(master); trp.connect(cv);
+    duck = ac.createGain(); duck.connect(master);
+    music = ac.createBiquadFilter(); music.type = "lowpass"; music.frequency.value = 18000; music.connect(duck); music.connect(cv);
+    horn = ac.createGain(); horn.connect(duck); horn.connect(cv);
     return true;
   }
-  // k = eighth-note index from the start
-  function slotTime(k) { var bar = Math.floor(k / 8), j = k % 8; return t0 + bar * BAR + Math.floor(j / 2) * BEAT + (j % 2) * SW * BEAT; }
+  function slotTime(k) { return t0 + k * S + (k % 2 ? SWING * S : 0); }
   function sched(t, k) {
-    var bar = Math.floor(k / 8), j = k % 8, beat = Math.floor(j / 2), off = j % 2;
-    var cb = bar % 16, sym = FORM[cb], ch = CHORD[sym], sec = Math.floor(cb / 4), chorus = Math.floor(bar / 16);
-    var intro = bar < 4;
-    // drums: ride "ding, ding-a ding", hi-hat foot on 2 & 4, feathered kick
-    if (!off) ride(t, beat % 2 ? 0.09 : 0.12);
-    if (off && (beat === 1 || beat === 3)) ride(t, 0.07);
-    if (!off && (beat === 1 || beat === 3)) noise(t, 0.05, 0.12, "highpass", 6000);
-    if (!off && (beat === 0 || beat === 2)) kick(t);
-    if (off && beat === 3 && cb % 4 === 3) noise(t, 0.12, 0.18, "bandpass", 1800, 0.8); // snare kick-in to the next phrase
-    // walking bass on every beat
-    if (!off) bass(WALK[sym][beat], t);
-    // piano: Charleston comp (beat 1 and the "and" of 2)
-    if (j === 0) piano(ch, t, BEAT * 0.5, 0.05);
-    if (j === 3) piano(ch, t, BEAT * 0.35, 0.04);
-    if (intro) return;
-    // melody on the A sections, brass shouts the bridge
-    if (sec === 2) {
-      if (j === 0 || j === 3) brass(ch, t, BEAT * 0.4, 0.05);
-      if (cb === 11 && j === 6) brass(CHORD.V, t, BEAT * 1.2, 0.05, true);
-    } else {
-      var mel = (sec === 3 ? MEL_A2 : MEL_A1)[cb % 4], n = mel[j];
-      if (n && !(chorus % 2 && sec === 0)) {
-        var e = j + 1; while (e < 8 && !mel[e]) e++;
-        trumpet(n + (chorus % 2 ? 0 : 0), t, Math.min(slotTime(k + (e - j)) - t, BEAT * 2) * 0.92);
-      } else if (n && chorus % 2 && sec === 0) {
-        // second time through, the band answers instead of the trumpet on the first A
-        if (j === 0 || j === 5) brass(ch, t, BEAT * 0.3, 0.045);
-      }
-      if (cb % 4 === 3 && j === 7) brass(CHORD[FORM[(cb + 1) % 16]], t, BEAT * 0.3, 0.05); // push into the next phrase
+    var bar = Math.floor(k / 16), p = k % 16, lb = bar % 32, ci = lb % 4, ch = CH[ci];
+    var brk = lb >= 20 && lb < 24, drop = lb >= 24, intro = lb < 4, hookOn = (lb >= 8 && lb < 20) || drop;
+    // breakdown: close the filter on the music bus, then open it back up for the drop
+    if (p === 0 && lb === 20) { music.frequency.setValueAtTime(18000, t); music.frequency.exponentialRampToValueAtTime(500, t + BAR); }
+    if (p === 0 && lb === 22) { music.frequency.setValueAtTime(500, t); music.frequency.exponentialRampToValueAtTime(12000, t + 2 * BAR); }
+    if (p === 0 && lb === 24) music.frequency.setValueAtTime(18000, t);
+    // drums
+    if (!brk && p % 4 === 0) kick(t);
+    if (!brk && (p === 4 || p === 12)) clap(t, 0.5);
+    if (!intro && !brk) { if (p % 4 === 2) hat(t, 0.13, lb % 2 === 1 && p === 14); else if (p % 2 === 1) hat(t, 0.05); }
+    if (intro && p % 4 === 2) hat(t, 0.1);
+    if (brk && lb === 23 && (p % 2 === 0 || p >= 8)) clap(t, 0.12 + p * 0.018);       // snare roll into the drop
+    if (brk && lb === 22 && p === 0) noise(t, 0.05, 0.25, "bandpass", 2500, 0.6, rev, BAR * 2 - 0.05); // riser
+    // bouncy bass on the off-beats, octave pop at the end of the bar
+    if (!brk && (p === 2 || p === 6 || p === 10)) bassN(ROOT[ci], t, S * 1.6);
+    if (!brk && p === 14) bassN(ROOT[ci] + 12, t, S * 1.2);
+    // house piano: offbeat chord stabs (from bar 4), plus a "chord on 1" in the breakdown
+    if (lb >= 4 && (p === 2 || p === 6 || p === 10 || p === 14)) piano(ch, t, S * 1.1, brk ? 0.05 : 0.035);
+    if (brk && p === 0) piano(ch.concat([ch[0] - 12]), t, BAR * 0.9, 0.04);
+    // brass hook
+    if (hookOn) {
+      HOOK[ci].forEach(function (h) {
+        if (h[0] !== p) return;
+        var len = h[2] * S * 0.9, fall = ci === 1 && h[0] === 8;
+        brass(h[1], t, len, 0.07, fall);
+        if (drop || lb >= 16) brass(h[1] - 12, t, len, 0.04, fall);   // octave doubling on the big sections
+      });
     }
-    // slot-machine jackpot at the end of every chorus
-    if (cb === 15 && off) for (var q = 0; q < 3; q++) coin(t + q * 0.06, 84 + beat * 2 + q * 4);
-    if (cb === 0 && j === 0 && bar > 4) { brass(CHORD.I.concat([74]), t, BEAT * 1.6, 0.05); }
+    // brass answers on the last bar of each phrase in the drop
+    if (drop && ci === 3 && (p === 12 || p === 14)) ch.forEach(function (n) { brass(n, t, S * 1.3, 0.025); });
+    // jackpot dings: end of every 8 bars and the first hit of the drop
+    if (lb % 8 === 7 && p >= 12 && !brk) coin(t, 84 + (p - 12) * 3);
+    if (lb === 24 && p === 0) { ch.concat([74, 79]).forEach(function (n) { brass(n, t, BEAT * 1.5, 0.035, true); }); for (var q = 0; q < 4; q++) coin(t + q * 0.05, 88 + q * 4); }
   }
   function tick() {
     while (nextT < ac.currentTime + 0.3) { sched(nextT, step); step++; nextT = slotTime(step); }
