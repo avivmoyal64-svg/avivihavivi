@@ -61,7 +61,7 @@
   }
 
   /* ---------- music: "Cageside in Vegas" (owner-supplied song, audio/cageside-in-vegas.mp3) ----------
-     Loaded only after the first tap (preload none), loops, fades in/out, and resumes where it paused. */
+     Buffered a few seconds after page load (so the first tap plays instantly), loops, fades in/out, and resumes where it paused. */
   var playing = false, au = null, fadeT = null;
   var MUTED = false;
   try { MUTED = localStorage.getItem("ufcvgm") === "1"; } catch (e) {}
@@ -69,7 +69,7 @@
   function player() {
     if (au) return au;
     au = new Audio("audio/cageside-in-vegas.mp3");
-    au.loop = true; au.preload = "none"; au.volume = 0;
+    au.loop = true; au.preload = "auto"; au.volume = 0;
     return au;
   }
   function fade(to, ms, done) {
@@ -87,7 +87,7 @@
     player(); playing = true; btn();
     var pr = au.play();
     if (pr && pr.catch) pr.catch(function () { playing = false; btn(); });
-    fade(VOL, 1200);
+    fade(VOL, 300);
   }
   function stop() {
     if (!playing) return;
@@ -139,5 +139,8 @@
     root.classList.toggle("vgg", g);
   }, 400);
   function init() { sign(); floaters(); mkBtn(); }
+  // start buffering the song a few seconds after the page has loaded (after the fight data), so it plays instantly on the first tap
+  function warm() { if (MUTED) return; try { player().load(); } catch (e) {} }
+  addEventListener("load", function () { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(warm); else warm(); }, 3500); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
