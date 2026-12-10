@@ -132,6 +132,12 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (unlocked && want()) start(); });
   ["pointerdown", "keydown", "touchend"].forEach(function (ev) { addEventListener(ev, firstTouch, { capture: true, passive: true }); });
 
+  // the falling chips/cards show over every page (picks, scoreboard, shop, ...) but not during games
+  setInterval(function () {
+    var g = ["pgD", "pgQ", "pgW"].some(function (id) { var e = document.getElementById(id); return e && !e.hidden; });
+    try { g = g || !!(window.inGame && window.inGame()); } catch (e) {}
+    root.classList.toggle("vgg", g);
+  }, 400);
   function init() { sign(); floaters(); mkBtn(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
