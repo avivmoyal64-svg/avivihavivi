@@ -1242,8 +1242,8 @@ const tagOf=n=>{const r=findF(n);if(r)return D[r[0]][r[1]].tag;const k=s=>String
 const OTHER_TAG={"Kayla Harrison":"CHAMP","Amanda Nunes":"LEGEND"};
 async function getEvents(poll){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);let j=null;try{const q=await fetch(SUPA_URL+"/rest/v1/site_data?key=eq.events&select=value",{headers:{apikey:SUPA_KEY},cache:"no-store",signal:ac.signal});if(q.ok){const a=await q.json();if(a[0]&&a[0].value&&a[0].value.next)j=a[0].value}}catch(e){}
  if(!j&&!poll){try{const r=await fetch("events.json",{cache:"no-store",signal:ac.signal});if(r.ok)j=await r.json()}catch(e){}}clearTimeout(t);return j}
-/* UFC 335 only (owner request): Ewing vs Phillips sits on the main card right after Pinas vs Ewert; three prelims are a special bonus that pays half coins */
-var HALFF=new Set(["e600061401-chase-hooper-vs-chris-padilla","e600061401-junior-tafa-vs-quentin-pasley","e600061401-john-yannis-vs-malcolm-wellmaker"]),PROMOTE={"e600061401-ethyn-ewing-vs-kyler-phillips":"Main card"};
+/* UFC 335 only (owner request): the four prelims (incl. Ewing vs Phillips) are a special bonus that pays half coins */
+var HALFF=new Set(["e600061401-ethyn-ewing-vs-kyler-phillips","e600061401-chase-hooper-vs-chris-padilla","e600061401-junior-tafa-vs-quentin-pasley","e600061401-john-yannis-vs-malcolm-wellmaker"]),PROMOTE={};
 function evOverrides(){if(!EV||!EV.fights)return;EV.fights.forEach(f=>{if(PROMOTE[f.id]){f.tag=PROMOTE[f.id];delete f.st}if(HALFF.has(f.id))f.tag="Special bonus · ½ coins"});const a=EV.fights.filter(f=>!HALFF.has(f.id)),b=EV.fights.filter(f=>HALFF.has(f.id));EV.fights=a.concat(b)}
 function applyEv(j){
  if(j.next&&j.next.fights&&j.next.fights.length>=3){EV={id:j.next.id,name:j.next.name,when:j.next.when,lock:j.next.lock,src:j.next.source,fights:j.next.fights.map(f=>Object.assign({},f,{ta:tagOf(f.a),tb:tagOf(f.b)}))};evOverrides()}

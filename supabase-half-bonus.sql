@@ -1,7 +1,8 @@
--- UFC 335 special bonus (owner request, this event only): three prelim fights pay half coins.
+-- UFC 335 special bonus (owner request, this event only): four prelim fights pay half coins.
 -- Mirrors HALFF in index.html. Bet stakes lost on these fights are not changed.
 create or replace function public.half_fight(fid text) returns numeric language sql immutable as $$
-  select case when fid in ('e600061401-chase-hooper-vs-chris-padilla',
+  select case when fid in ('e600061401-ethyn-ewing-vs-kyler-phillips',
+                           'e600061401-chase-hooper-vs-chris-padilla',
                            'e600061401-junior-tafa-vs-quentin-pasley',
                            'e600061401-john-yannis-vs-malcolm-wellmaker') then 0.5 else 1.0 end
 $$;
