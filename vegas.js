@@ -147,6 +147,6 @@
     try { player().load(); } catch (e) {}
     if (want()) { unlocked = true; start(); }
   }
-  setTimeout(warm, 600);
+  setTimeout(warm, 200);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
