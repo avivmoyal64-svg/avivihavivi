@@ -1,9 +1,9 @@
 /* UFC 335 one-time "Live from Las Vegas" theme (owner is cageside).
    Turns itself on only until Sun Dec 13 2026 12:00 UTC, then the site is back to normal.
    - marquee sign with chasing bulbs, neon glow, floating chips/cards, gold sparkles
-   - original background music for the home screen, made live with Web Audio (no audio files).
+   - background music for the whole site (owner's song "Cageside in Vegas").
      Browsers block sound until the visitor touches the page, so it starts on the first tap/click
-     and has a mute button (remembered). It pauses while a page/dialog is open or the tab is hidden. */
+     and has a mute button (remembered). It pauses only while the tab is hidden. */
 (function () {
   var END = 1797163200000; // 2026-12-13T12:00:00Z
   if (Date.now() >= END) return;
@@ -81,7 +81,7 @@
       if (k >= 1) { clearInterval(fadeT); if (done) done(); }
     }, 40);
   }
-  function want() { return !MUTED && !document.hidden && !onPage() && !document.querySelector("dialog[open]") && Date.now() < END; }
+  function want() { return !MUTED && !document.hidden && Date.now() < END; }
   function start() {
     if (playing) return;
     player(); playing = true; btn();
@@ -122,12 +122,10 @@
     };
     document.body.appendChild(b); btn();
   }
-  // keep the music to the home screen: pause while a page or dialog is open, or the tab is hidden
+  // music plays on every page; it only pauses while the tab is hidden
   setInterval(function () {
     if (!unlocked) return;
     var b = document.getElementById("vgm");
-    var home = !onPage() && !document.querySelector("dialog[open]");
-    if (b) b.hidden = !home;
     if (Date.now() >= END) { stop(); if (b) b.remove(); delete root.dataset.ev; return; }
     if (want()) start(); else stop();
   }, 500);
