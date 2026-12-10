@@ -1,0 +1,22 @@
+import sys; sys.path.insert(0,'/home/claude/work')
+from tilekit import *
+orig=Image.open('/home/claude/avivihavivi/r/aiemann-zahabi.jpg').convert('RGB')
+a=np.asarray(orig).copy()
+x0,y0,x1,y1=16,337,109,447
+for y in range(y0,y1):
+    a[y,x0:x1]=a[y,131:134].mean(0)
+im=Image.fromarray(a)
+f=Image.open('/home/claude/work/dl/e4205093.png').convert('RGBA')
+L,A=f.convert('L'),f.split()[3]; f=Image.merge('RGBA',(L,L,L,A))
+W,H=f.size; cw=int(W*0.56); f=f.crop(((W-cw)//2,int(H*0.0),(W-cw)//2+cw,int(H*0.0)+cw))
+put_face(im,(x0,y0,x1,y1),f,scale=1.12,top_off=0.04)
+im.paste(orig.crop((38,436,88,464)),(38,436))
+d=ImageDraw.Draw(im)
+d.rectangle((40,441,86,459),fill=tuple(int(v) for v in np.asarray(orig)[441,60]))
+text_center(im,(43,440,83,460),'KO',19,(10,10,10))
+c=np.asarray(im)[470:482,4:10].reshape(-1,3).mean(0)
+d.rectangle((12,466,23,486),fill=tuple(int(v) for v in c))
+fnt=font(23); b=d.textbbox((0,0),'L',font=fnt)
+d.text((14-b[0],484-b[3]),'L',font=fnt,fill=(214,32,36))
+im.save('/home/claude/work/soon/aiemann-zahabi.jpg',quality=93)
+im.crop((0,320,240,500)).resize((720,540)).save('/home/claude/work/soon/z.png')
