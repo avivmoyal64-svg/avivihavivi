@@ -1349,7 +1349,7 @@ async function getEvents(poll){const ac=new AbortController(),t=setTimeout(()=>a
  if(!j&&!poll){try{const r=await fetch("events.json",{cache:"no-store",signal:ac.signal});if(r.ok)j=await r.json()}catch(e){}}clearTimeout(t);return j}
 /* UFC 335 only (owner request): the four prelims (incl. Ewing vs Phillips) are a special bonus that pays half coins */
 var HALFF=new Set(["e600061401-ethyn-ewing-vs-kyler-phillips","e600061401-chase-hooper-vs-chris-padilla","e600061401-junior-tafa-vs-quentin-pasley","e600061401-john-yannis-vs-malcolm-wellmaker"]),PROMOTE={};
-function evOverrides(){if(!EV||!EV.fights)return;EV.fights.forEach(f=>{if(PROMOTE[f.id]){f.tag=PROMOTE[f.id];delete f.st}if(HALFF.has(f.id))f.tag="Special bonus · ½ coins"});const a=EV.fights.filter(f=>!HALFF.has(f.id)),b=EV.fights.filter(f=>HALFF.has(f.id));EV.fights=a.concat(b)}
+function evOverrides(){if(!EV||!EV.fights)return;EV.fights.forEach(f=>{if(PROMOTE[f.id]){f.tag=PROMOTE[f.id];delete f.st}if(HALFF.has(f.id))f.tag="Special bonus · ½ coins"});const a=EV.fights.filter(f=>!HALFF.has(f.id)),b=Array.from(HALFF).map(id=>EV.fights.find(f=>f.id===id)).filter(Boolean);EV.fights=a.concat(b)}
 function applyEv(j){
  if(j.next&&j.next.fights&&j.next.fights.length>=3){EV={id:j.next.id,name:j.next.name,when:j.next.when,lock:j.next.lock,src:j.next.source,fights:j.next.fights.map(f=>Object.assign({},f,{ta:tagOf(f.a),tb:tagOf(f.b)}))};evOverrides()}
  if(j.last&&j.last.fights&&j.last.fights.length){LAST={name:j.last.name,when:j.last.when,fights:j.last.fights.map(f=>[f.w,f.l,f.cls,f.method,f.detail,f.main?1:0,f.card?1:0,f.nc?1:0])}}
