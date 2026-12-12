@@ -28,7 +28,9 @@ const rnd = a => a[Math.floor(Math.random() * a.length)];
 const randKey = () => rnd(POOL[pickR()]);
 const randNon = () => rnd(POOL[rnd(["pink", "purple", "blue", "grey"])]);
 
-let ST = null, CASEOK = false, busy = false, SIG = "", LAST = null, KEEP = false;
+let ST = null, CASEOK = false, busy = false, SIG = "", LAST = null, KEEP = false, CNT = 1;
+const MAXN = 10;                      /* most cases opened in one go (rows on screen) */
+const stk = () => (ST && ST.stack) || 0;
 window.FPN = 0; window.BSN = 0; window.PKN = 0; window.DBN = 0;
 
 function keyOf(r) {
@@ -68,6 +70,7 @@ async function load() {
   try { ren(); } catch (e) {}
   try { const P = $("pgP"); if (P && !P.hidden) drawPage(); } catch (e) {}
   SIG = ""; if (!busy) { try { window.caseShow(); } catch (e) {} }
+  fab();
 }
 window.caseLoad = load;
 
@@ -75,8 +78,8 @@ window.caseLoad = load;
 const left = () => { const ms = ST && ST.next_at ? Date.parse(ST.next_at) - Date.now() : 0; if (ms <= 0) return ""; const m = Math.ceil(ms / 60000), h = Math.floor(m / 60); return h ? h + "h " + (m % 60) + "m" : (m % 60) + "m"; };
 window.caseCard = () => {
   if (!CASEOK || !ME) return "";
-  const open = ST && ST.opened, again = !!(ST && !ST.opened && ST.prize === "spin");
-  return `<button class="hcard${open ? "" : " cshot"}" onclick="openPage('case')"><i>🎁</i><span><b>Daily case</b><small>${open ? "Next free case in " + esc(left() || "a moment") : again ? "You have another spin!" : "Your free case is ready!"}</small></span><em>›</em></button>`;
+  const n = stk(), open = !n;
+  return `<button class="hcard${open ? "" : " cshot"}" onclick="openPage('case')"><i>🎁</i><span><b>Daily case${n > 1 ? " · " + n : ""}</b><small>${open ? "Next free case in " + esc(left() || "a moment") : n > 1 ? "You have " + n + " cases waiting!" : "Your free case is ready!"}</small></span><em>›</em></button>`;
 };
 
 /* ---------- page ---------- */
@@ -101,7 +104,7 @@ function resultCard(r) {
   const k = keyOf(r), p = PR[k], o = real(k, r && r.item) || p;
   let msg;
   if (k === "none") msg = "Nothing this time. Come back tomorrow for another free case.";
-  else if (k === "spin") msg = "You get to spin the case again right now.";
+  else if (k === "spin") msg = "You got another case. It was added to your cases.";
   else if (k === "pick") msg = "You can now change one locked pick, as long as that fight is not over. Open the pick and tap “Change this pick”.";
   else if (k === "peek") msg = "Open This week's picks and tap Peek on a fight to see how the other players picked it.";
   else if (k === "duel") msg = "Your next rewarded duel win pays double.";
@@ -110,7 +113,7 @@ function resultCard(r) {
   else if (r.prize === "coins") msg = "+" + r.amount + " coins were added to your total.";
   else msg = "It is yours now. Find it in the Shop to use it.";
   const head = k === "none" ? "Try again tomorrow" : k === "pick" ? "Free pick!" : k === "boost" ? "Coin boost!" : k === "peek" ? "Peek token!" : k === "duel" ? "Duel boost!" : k === "banner" ? "Profile banner!" : k === "spin" ? "Another spin!" : r.prize === "coins" ? r.amount + " coins" : o.t;
-  return `<div class="csres r-${p.r}" role="status">${ic(o.i)}<div><small>${k === "none" ? "Today's case" : "You won"}</small><b>${esc(head)}</b><span>${esc(msg)}</span></div></div>`;
+  return `<div class="csres r-${p.r}${r && r._new ? " csnew" : ""}" role="status">${ic(o.i)}<div><small>${k === "none" ? "Today's case" : "You won"}</small><b>${esc(head)}</b><span>${esc(msg)}</span></div></div>`;
 }
 function stripKeys(final, item) {
   const W = 46, N = W + 9, keys = [];
@@ -175,13 +178,39 @@ window.boostUse = async function () {
 };
 function html() {
   if (!ME) return '<div class="box"><div class="pfn">Log in to open your free daily case.</div></div>';
-  const open = ST && ST.opened, again = !!(ST && !ST.opened && ST.prize === "spin"), idle = stripKeys(randKey(), null);
+  const n = stk(), open = !n, idle = stripKeys(randKey(), null);
+  CNT = Math.max(1, Math.min(CNT, n || 1, MAXN));
   const bx = boostBox(), fp = window.FPN > 0 ? `<div class="csfp">🎟️ Free picks: <b>${window.FPN}</b></div>` : "";
-  return `<div class="csh"><div class="csn">Free daily case</div><small>One free spin every day</small></div>
-  <div class="cswrap" dir="ltr"><div class="csstrip" id="csr">${stripHtml(idle.keys, -1, null)}</div><div class="cspt"></div></div>
-  ${open || again ? resultCard(ST) : ""}
-  <div class="csact">${open ? `<button class="btn csb" type="button" disabled id="csb">Come back tomorrow</button><div class="csnext" id="csnx">Next free case in ${esc(left() || "a moment")}</div>` : `<button class="btn csb" type="button" id="csb" onclick="caseOpen()">${again ? "Spin again" : "Open free case"}</button><div class="csnext" id="csnx"></div>`}</div>
+  return `<div class="csh"><div class="csn">Free daily case</div><small>One free case every day. Missed days stack up, so you can open them later.</small></div>
+  <div id="csstk">${stkHtml()}</div>
+  <div class="csrows" id="csrows"><div class="cswrap" dir="ltr"><div class="csstrip">${stripHtml(idle.keys, -1, null)}</div><div class="cspt"></div></div></div>
+  <div id="csout"></div>
+  <div class="csact" id="csact">${actHtml()}</div>
   ${bx}${fp}${prizes()}`;
+}
+function stkHtml() {
+  const n = stk(); if (!n) return "";
+  return `<div class="csstk"><span class="csbadge">🎁<b>${n}</b></span><div><b>${n === 1 ? "1 case ready" : n + " cases ready"}</b><small>${n > 1 ? "Open them one by one or together." : "Open it now or save it for later."}</small></div></div>`;
+}
+function actHtml() {
+  const n = stk();
+  if (!n) return `<button class="btn csb" type="button" disabled id="csb">Come back tomorrow</button><div class="csnext" id="csnx">Next free case in ${esc(left() || "a moment")}</div>`;
+  const mx = Math.min(n, MAXN);
+  const pick = mx > 1 ? `<div class="csq" role="group" aria-label="How many cases to open"><button type="button" onclick="caseN(-1)" aria-label="Fewer"${CNT <= 1 ? " disabled" : ""}>−</button><b id="csqn">${CNT}</b><button type="button" onclick="caseN(1)" aria-label="More"${CNT >= mx ? " disabled" : ""}>+</button><button type="button" class="csall${CNT === mx ? " on" : ""}" onclick="caseN(99)">${n > MAXN ? MAXN + " at once" : "All " + mx}</button></div>` : "";
+  return `${pick}<button class="btn csb" type="button" id="csb" onclick="caseOpen()">${CNT > 1 ? "Open " + CNT + " cases" : n > 1 ? "Open 1 case" : "Open free case"}</button><div class="csnext" id="csnx">${n > MAXN ? "Up to " + MAXN + " at a time" : ""}</div>`;
+}
+window.caseN = function (d) {
+  if (busy) return;
+  const mx = Math.min(stk(), MAXN);
+  CNT = d === 99 ? mx : Math.max(1, Math.min(mx, CNT + d));
+  const a = $("csact"); if (a) a.innerHTML = actHtml();
+  const rows = $("csrows"); if (rows && !rows.querySelector(".cst.win")) idleRows(CNT);
+};
+function idleRows(n) {
+  const rows = $("csrows"); if (!rows) return;
+  rows.classList.toggle("multi", n > 1);
+  let h = ""; for (let i = 0; i < n; i++) { const S = stripKeys(randKey(), null); h += `<div class="cswrap" dir="ltr"><div class="csstrip">${stripHtml(S.keys, -1, null)}</div><div class="cspt"></div></div>`; }
+  rows.innerHTML = h;
 }
 window.caseShow = function () {
   const el = $("pgcs"); if (!el || busy) return;
@@ -189,12 +218,12 @@ window.caseShow = function () {
   if (!CASEOK) { const t = '<div class="box"><div class="pfn">The daily case is not open yet.</div></div>'; if (SIG !== t) { el.innerHTML = t; SIG = t; } return; }
   const sig = JSON.stringify([ME, ST, window.FPN, window.BSN, window.PKN, window.DBN, BOOSTF[ME] ? BOOSTF[ME].size : 0, EV && EV.id]);
   if (sig === SIG && el.firstChild) return;
-  SIG = sig; el.innerHTML = html();
+  SIG = sig; el.innerHTML = html(); if (CNT > 1) idleRows(CNT);
 };
 
 /* ---------- spin ---------- */
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } };
-function spin(strip, vw, target, dur) {
+function spin(strip, vw, target, dur, buzz) {
   return new Promise(done => {
     const t0 = performance.now(); let lastIdx = -1, lastV = 0;
     const ease = x => 1 - Math.pow(1 - x, 4);
@@ -204,8 +233,8 @@ function spin(strip, vw, target, dur) {
       const idx = Math.floor((x + vw / 2) / TW);
       if (idx !== lastIdx) {                       /* a prize passes the pointer: tick */
         lastIdx = idx;
-        if (now - lastV >= 45) { lastV = now; try { navigator.vibrate && navigator.vibrate(9); } catch (e) {} }
-        const pt = document.querySelector(".cspt"); if (pt) { pt.classList.remove("tk"); void pt.offsetWidth; pt.classList.add("tk"); }
+        if (buzz && now - lastV >= 45) { lastV = now; try { navigator.vibrate && navigator.vibrate(9); } catch (e) {} }
+        const pt = strip.parentNode.querySelector(".cspt"); if (pt) { pt.classList.remove("tk"); void pt.offsetWidth; pt.classList.add("tk"); }
       }
       if (t < 1) requestAnimationFrame(step); else done();
     };
@@ -227,11 +256,13 @@ function goldReveal(k) {
 }
 window.caseOpen = async function () {
   if (busy || !SB || !ME) return;
-  const btn = $("csb"), strip = $("csr"); if (!btn || !strip) return;
-  busy = true; btn.disabled = true; btn.textContent = "Opening…";
-  { const old = strip.parentNode.parentNode.querySelector(".csres"); if (old) old.remove(); }
-  let r;
-  try { const x = await SB.rpc("open_case"); if (x.error) throw x.error; r = x.data; }
+  const btn = $("csb"), rows = $("csrows"), out = $("csout"); if (!btn || !rows) return;
+  const n = Math.max(1, Math.min(CNT, stk() || 1, MAXN));
+  busy = true; btn.disabled = true; btn.textContent = n > 1 ? "Opening " + n + " cases…" : "Opening…";
+  document.querySelectorAll("#csact .csq button").forEach(b => b.disabled = true);
+  if (out) out.innerHTML = "";
+  let R;
+  try { const x = await SB.rpc("open_cases", { p_n: n }); if (x.error) throw x.error; R = x.data; }
   catch (e) {
     busy = false; SIG = "";
     const t = String((e && e.message) || e);
@@ -239,35 +270,89 @@ window.caseOpen = async function () {
     if (!/already/i.test(t)) btn.disabled = false;
     await load(); return;
   }
-  const k = keyOf(r), o = real(k, r.item), S = stripKeys(k, r.item);
-  strip.style.transition = "none"; strip.style.transform = "translate3d(0,0,0)";
-  strip.innerHTML = stripHtml(S.keys, S.W, o);
-  const wrap = strip.parentNode, vw = wrap.clientWidth, target = S.W * TW + S.f * TW - vw / 2;
-  void strip.offsetWidth;
-  await spin(strip, vw, target, reduced() ? 1400 : 7000);
-  const tiles = strip.children;
-  if (PR[k].r === "gold") {                      /* gold: the "?" is revealed with a big animation */
-    for (let i = 0; i < tiles.length; i++) tiles[i].classList.add(i === S.W ? "win" : "dim");
-    await goldReveal(k);
-    tiles[S.W].outerHTML = tile(k, o, true); tiles[S.W].classList.add("win");
+  const list = (R.results || []);
+  /* one reel per case, stacked in rows */
+  rows.classList.toggle("multi", list.length > 1);
+  const plans = list.map(r => { const k = keyOf(r), o = real(k, r.item); return { r, k, o, S: stripKeys(k, r.item) }; });
+  rows.innerHTML = plans.map(P => `<div class="cswrap" dir="ltr"><div class="csstrip">${stripHtml(P.S.keys, P.S.W, P.o)}</div><div class="cspt"></div></div>`).join("");
+  const wraps = rows.querySelectorAll(".cswrap");
+  try { wraps[0].scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  const calm = reduced(), base = calm ? 1400 : (list.length > 1 ? 5200 : 7000), gap = calm ? 250 : 900;
+  /* each reel stops a little after the one above it; every prize then gets its own reveal, one at a time */
+  let chain = Promise.resolve(), coins = 0;
+  const reveal = (P, i) => async () => {
+    const tiles = wraps[i].querySelector(".csstrip").children, W = P.S.W;
+    if (PR[P.k].r === "gold") {
+      for (let j = 0; j < tiles.length; j++) tiles[j].classList.add(j === W ? "win" : "dim");
+      await goldReveal(P.k);
+      tiles[W].outerHTML = tile(P.k, P.o, true);
+    }
+    for (let j = 0; j < tiles.length; j++) { tiles[j].classList.remove("win", "dim"); tiles[j].classList.add(j === W ? "win" : "dim"); }
+    wraps[i].classList.add("done", "r-" + PR[P.k].r);
+    try { navigator.vibrate && navigator.vibrate(P.k === "none" ? [60] : [40, 50, 40, 50, 140]); } catch (e) {}
+    if (out) {
+      const lab = list.length > 1 ? `<div class="csnum">Case ${i + 1} of ${list.length}</div>` : "";
+      out.insertAdjacentHTML("beforeend", lab + resultCard(Object.assign({ _new: 1 }, P.r)));
+      const last = out.lastElementChild; burst(last, PR[P.k].r);
+    }
+    if (P.r.prize === "coins") { coins += P.r.amount || 0; try { CASEC[ME] = (CASEC[ME] || 0) + (P.r.amount || 0); hnav(); } catch (e) {} }
+    if (!calm) await new Promise(z => setTimeout(z, list.length > 1 ? 650 : 0));
+  };
+  const runs = plans.map((P, i) => {
+    const strip = wraps[i].querySelector(".csstrip"), vw = wraps[i].clientWidth, target = P.S.W * TW + P.S.f * TW - vw / 2;
+    strip.style.transition = "none"; strip.style.transform = "translate3d(0,0,0)"; void strip.offsetWidth;
+    return spin(strip, vw, target, base + i * gap, i === 0).then(() => { chain = chain.then(reveal(P, i)); return chain; });
+  });
+  await Promise.all(runs); await chain;
+  if (list.length > 1 && out) {
+    const got = plans.filter(P => P.k !== "none").length;
+    out.insertAdjacentHTML("beforeend", `<div class="cssum">${got ? `You won <b>${got}</b> prize${got === 1 ? "" : "s"} from ${list.length} cases${coins ? ` · <b>+${coins}</b> coins` : ""}` : `No prizes from ${list.length} cases this time`}</div>`);
   }
-  for (let i = 0; i < tiles.length; i++) { tiles[i].classList.remove("win", "dim"); tiles[i].classList.add(i === S.W ? "win" : "dim"); }
-  try { navigator.vibrate && navigator.vibrate(k === "none" ? [60] : [40, 50, 40, 50, 140]); } catch (e) {}
-  const again = r.prize === "spin";
-  LAST = r; ST = Object.assign({}, ST || {}, r, { opened: !again });
-  window.FPN = r.free_picks != null ? r.free_picks : window.FPN;
-  window.BSN = r.boosts != null ? r.boosts : window.BSN;
-  window.PKN = r.peeks != null ? r.peeks : window.PKN; window.DBN = r.duel_boosts != null ? r.duel_boosts : window.DBN;
-  const act = wrap.parentNode.querySelector(".csact");
-  wrap.insertAdjacentHTML("afterend", resultCard(r));
-  if (act) act.innerHTML = again ? '<button class="btn csb" type="button" id="csb" onclick="caseOpen()">Spin again</button><div class="csnext" id="csnx"></div>' : '<button class="btn csb" type="button" disabled id="csb">Come back tomorrow</button><div class="csnext" id="csnx">Next free case in ' + esc(left() || "a moment") + "</div>";
+  LAST = list[list.length - 1];
+  ST = Object.assign({}, ST || {}, { stack: R.stack, opened: !R.stack, next_at: R.next_at });
+  window.FPN = R.free_picks != null ? R.free_picks : window.FPN;
+  window.BSN = R.boosts != null ? R.boosts : window.BSN;
+  window.PKN = R.peeks != null ? R.peeks : window.PKN; window.DBN = R.duel_boosts != null ? R.duel_boosts : window.DBN;
+  CNT = Math.max(1, Math.min(CNT, stk() || 1, MAXN));
+  const act = $("csact"); if (act) act.innerHTML = actHtml();
+  const sk = $("csstk"); if (sk) sk.innerHTML = stkHtml();
   busy = false; KEEP = true;
-  if (r.prize === "coins") { try { CASEC[ME] = (CASEC[ME] || 0) + (r.amount || 0); } catch (e) {} }
   try { window.shopLoad && window.shopLoad(); } catch (e) {}
   try { hnav(); ren(); } catch (e) {}
-  SIG = ""; 
+  fab();
+  SIG = "";
   load();
 };
+/* a small pop of sparks around each prize card so every present gets its own moment */
+function burst(el, r) {
+  if (!el || reduced()) return;
+  const c = RC[r] || "#fff", b = document.createElement("div"); b.className = "csburst"; b.setAttribute("aria-hidden", "true");
+  let h = ""; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, d = 40 + Math.random() * 50; h += `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d * .6).toFixed(0)}px;background:${c};animation-delay:${(Math.random() * .12).toFixed(2)}s"></i>`; }
+  b.innerHTML = h; el.appendChild(b); setTimeout(() => b.remove(), 1200);
+}
+
+/* ---------- floating case button with the number of cases waiting (next to the music / Christmas buttons) ---------- */
+function fab() {
+  let b = $("csfb");
+  const show = !!(CASEOK && ME) && !(window.inGame && window.inGame());
+  if (!show) { if (b) b.hidden = true; return; }
+  if (!b) {
+    b = document.createElement("button"); b.id = "csfb"; b.type = "button";
+    b.onclick = () => { try { openPage("case"); } catch (e) {} };
+    document.body.appendChild(b);
+  }
+  const n = stk();
+  b.hidden = false;
+  b.innerHTML = `🎁${n ? `<b>${n > 99 ? "99+" : n}</b>` : ""}`;
+  b.classList.toggle("has", n > 0);
+  b.title = n ? n + " daily case" + (n === 1 ? "" : "s") + " ready" : "Daily case";
+  b.setAttribute("aria-label", b.title);
+  /* sit to the left of whichever of the music / Christmas buttons are showing */
+  let right = 14;
+  ["vgm", "xmb"].forEach(id => { const e = $(id); if (e && !e.hidden && getComputedStyle(e).display !== "none") right += 58; });
+  b.style.right = right + "px";
+}
+setInterval(fab, 1000);
 
 const _cp = window.closePage;
 window.closePage = function () { KEEP = false; SIG = ""; return _cp.apply(this, arguments); };
@@ -298,7 +383,7 @@ window.fpStop = () => {
 })(0);
 setInterval(() => {
   const e = $("csnx");
-  if (ST && ST.opened && ST.next_at) {
+  if (ST && !stk() && ST.next_at) {
     if (Date.parse(ST.next_at) <= Date.now() && !busy) { load(); return; }
     if (e) e.textContent = "Next free case in " + (left() || "a moment");
   }
