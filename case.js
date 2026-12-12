@@ -29,7 +29,7 @@ const randKey = () => rnd(POOL[pickR()]);
 const randNon = () => rnd(POOL[rnd(["pink", "purple", "blue", "grey"])]);
 
 let ST = null, CASEOK = false, busy = false, SIG = "", LAST = null, KEEP = false, CNT = 1;
-const MAXN = 10;                      /* most cases opened in one go (rows on screen) */
+const MAXN = 5;                       /* most cases opened in one go (rows on screen) */
 const stk = () => (ST && ST.stack) || 0;
 window.FPN = 0; window.BSN = 0; window.PKN = 0; window.DBN = 0;
 
@@ -181,7 +181,7 @@ function html() {
   const n = stk(), open = !n, idle = stripKeys(randKey(), null);
   CNT = Math.max(1, Math.min(CNT, n || 1, MAXN));
   const bx = boostBox(), fp = window.FPN > 0 ? `<div class="csfp">🎟️ Free picks: <b>${window.FPN}</b></div>` : "";
-  return `<div class="csh"><div class="csn">Free daily case</div><small>One free case every day. Missed days stack up, so you can open them later.</small></div>
+  return `<div class="csh"><div class="csn">Free daily case</div><small>One free case every day. Missed cases stack up to 5. If 5 go unopened and you miss another day, they reset to 1.</small></div>
   <div id="csstk">${stkHtml()}</div>
   <div class="csrows" id="csrows"><div class="cswrap" dir="ltr"><div class="csstrip">${stripHtml(idle.keys, -1, null)}</div><div class="cspt"></div></div></div>
   <div id="csout"></div>
@@ -190,7 +190,7 @@ function html() {
 }
 function stkHtml() {
   const n = stk(); if (!n) return "";
-  return `<div class="csstk"><span class="csbadge">🎁<b>${n}</b></span><div><b>${n === 1 ? "1 case ready" : n + " cases ready"}</b><small>${n > 1 ? "Open them one by one or together." : "Open it now or save it for later."}</small></div></div>`;
+  return `<div class="csstk"><span class="csbadge">🎁<b>${n}</b></span><div><b>${n === 1 ? "1 case ready" : n + " cases ready"}</b><small>${n >= 5 ? "That's the most you can save. Open at least one today or they reset to 1 tomorrow." : n > 1 ? "Open them one by one or together." : "Open it now or save it for later."}</small></div></div>`;
 }
 function actHtml() {
   const n = stk();
