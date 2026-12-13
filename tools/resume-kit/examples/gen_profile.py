@@ -185,6 +185,49 @@ def name_line(img, cx, cy, letter, name, size):
     d.text((x + (lb[2] - lb[0]) + gap - nb[0], y), name, font=f, fill=NAMEC)
 
 
+def hero_img(key):
+    """the profiled fighter's own photo: transparent ESPN png (dl/<key>.png) or a white-background site photo (knocked out)"""
+    im = Image.open(DL + key + '.png').convert('RGBA')
+    a = np.asarray(im).copy()
+    if a[..., 3].min() > 250:      # no transparency: remove the white background by flood fill from the edges
+        rgb = a[..., :3].astype(int); white = rgb.min(2) > 232
+        h, w = white.shape; mask = np.zeros((h, w), bool)
+        from collections import deque
+        q = deque([(y, x) for y in range(h) for x in (0, w - 1) if white[y, x]] + [(y, x) for x in range(w) for y in (0,) if white[y, x]])
+        for y, x in q: mask[y, x] = True
+        while q:
+            y, x = q.popleft()
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < h and 0 <= xx < w and white[yy, xx] and not mask[yy, xx]: mask[yy, xx] = True; q.append((yy, xx))
+        a[..., 3] = np.where(mask, 0, 255)
+        im = Image.fromarray(a); im.putalpha(im.split()[3].filter(ImageFilter.GaussianBlur(1)))
+    bb = im.split()[3].getbbox()
+    return im.crop(bb) if bb else im
+
+
+def hero(img, P, Y0):
+    """big photo of the fighter in the top-right of the background, fading into the dark at its left and bottom edges"""
+    if not P.get('photo'): return
+    try: f = hero_img(P['photo'])
+    except Exception as e: print('no hero photo', P.get('photo'), e); return
+    W = img.width
+    th = int(Y0 - 10) if W > 700 else int(Y0 - 8)          # photo reaches down to the first row of tiles
+    tw = int(f.width * th / f.height)
+    if tw > W * 0.72: tw = int(W * 0.72); th = int(f.height * tw / f.width)
+    f = f.resize((tw, th), Image.LANCZOS)
+    x = W - tw + int(tw * 0.06); y = Y0 - th - 4
+    al = np.asarray(f.split()[3]).astype(float) / 255
+    xx = np.arange(tw)[None, :] / tw; yy = np.arange(th)[:, None] / th
+    fade = np.clip(xx / 0.28, 0, 1) * np.clip((1 - yy) / 0.22, 0, 1)
+    rgb = np.asarray(f.convert('RGB')).astype(float) * 0.92
+    base = np.asarray(img.crop((x, max(0, y), x + tw, y + th))).astype(float)
+    if y < 0: rgb = rgb[-y:]; al = al[-y:]; fade = fade[-y:]
+    m = (al * fade)[..., None]
+    out = (rgb[:base.shape[0], :base.shape[1]] * m[:base.shape[0], :base.shape[1]] + base * (1 - m[:base.shape[0], :base.shape[1]])).clip(0, 255).astype('uint8')
+    img.paste(Image.fromarray(out), (x, max(0, y)))
+
+
 def build(P, out):
     six = len(P['fights']) > 8
     if six:
@@ -195,6 +238,7 @@ def build(P, out):
     Y0 = 433 if P.get('nick') else 403
     H = Y0 + (rows - 1) * pitch + TH + (685 - 433 - TH)
     img = background(W, H, P['flag'])
+    hero(img, P, Y0)
     d = ImageDraw.Draw(img)
     off = 0 if P.get('nick') else -30
     text_top(d, (26, 28), P['first'].upper(), font(47), WHITE)

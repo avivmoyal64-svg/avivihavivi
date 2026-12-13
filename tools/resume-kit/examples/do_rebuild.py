@@ -184,7 +184,7 @@ def profile(F):
         if not is_ufc(f['ev']): t['hdr'] = promo(f['ev'])
         tiles.append(t)
     wins = F['rec'].split('-')[0]
-    return dict(first=first, last=last, nick=nick, flag=country, rec=F['rec'],
+    return dict(first=first, last=last, nick=nick, flag=country, rec=F['rec'], photo=face(F['id']),
                 sub=f"{F['wc'].upper()} · {country} · {urec}",
                 stats=[(wins, 'WINS'), (F['ko'], 'KO/TKO'), (F['sub'], 'SUB'), (F['dec'], 'DEC')], fights=tiles)
 
@@ -194,5 +194,5 @@ if __name__ == '__main__':
     for F in load():
         if only and F['slug'] not in only: continue
         P = profile(F)
-        build(P, f'/home/claude/work/tab/out_{F["slug"]}.jpg')
+        build(P, f'/home/claude/work/bg/{F["slug"]}.jpg')
         print(F['slug'], len(P['fights']), sum(1 for t in P['fights'] if not t['face']), 'no-face', P['first'], '|', P['last'])

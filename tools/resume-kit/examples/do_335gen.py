@@ -33,7 +33,9 @@ tafa2 = add(tafa, dict(res='W', m='KO/TKO', name='PASLEY', face='pasley_own'), r
 wellmaker2 = add(wellmaker, dict(res='L', m='DEC', name='YANNIS', face='e5145575'), rec='10-4-0', sub='FEATHERWEIGHT · USA · UFC 2-4')
 yannis2 = add(yannis, dict(res='W', m='DEC', name='WELLMAKER', face='e5212854'), rec='11-5-0', sub='FEATHERWEIGHT · USA · UFC 2-2',
               stats=[('11','WINS'),('6','KO/TKO'),('0','SUB'),('5','DEC')])
-import os; os.makedirs('/home/claude/work/u335', exist_ok=True)
+import os
+PH = {'jared-gordon':'e3894823','chris-ewert':'e5282842','kyler-phillips':'e4237015','chase-hooper':'e4354421','chris-padilla':'e3163772',
+      'quentin-pasley':'pasley_own','junior-tafa':'e5122234','malcolm-wellmaker':'e5212854','john-yannis':'e5145575'}
 for slug, P in [('jared-gordon', gordon), ('chris-ewert', ewert), ('kyler-phillips', phillips), ('chase-hooper', hooper2), ('chris-padilla', padilla2),
                 ('quentin-pasley', pasley2), ('junior-tafa', tafa2), ('malcolm-wellmaker', wellmaker2), ('john-yannis', yannis2)]:
-    build(P, f'/home/claude/work/u335/{slug}.jpg'); print(slug, len(P['fights']))
+    P = dict(P, photo=PH[slug]); build(P, f'/home/claude/work/bg/{slug}.jpg'); print(slug, len(P['fights']))
