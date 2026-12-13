@@ -1,0 +1,15 @@
+from u335kit import *
+im=load('charles-oliveira')
+S=grid([(15,61.7,5,144)]+[(15,61.7,8,yy) for yy in (238,326,420,516)])
+uw,uh=60,92
+TR=(1,3,57,73); NR=(-2,73,60,89)
+x,y=S[2]; tpl=im.crop((x,y,x+uw,y+uh))
+u=new_unit(tpl,(5,7,53,63),(15,56,42,72),(18,58,39,69),'KO',11,espn_face('e4881999',True,cw=0.36,top=0.06),(0,73,uw,88),'L',(214,40,40),'LOPES',12,scale=1.05,top_off=0.0,name_bg='solid')
+def nd(img,box): draw_name(img,box,'L',(214,40,40),'LOPES',size=12,stroke=0,gap=3,ncolor=(240,240,240))
+out=shift2(im,S,TR,NR,len(S)-1,u.crop(TR),nd)
+out.save('/home/claude/work/u335/charles-oliveira.jpg',quality=93)
+out.crop((0,130,509,330)).resize((1018,400)).save('/home/claude/work/u335/z2.png')
+out=Image.open('/home/claude/work/u335/charles-oliveira.jpg').convert('RGB')
+retext(out,(178,111,241,131),'37-12-0',18,(250,240,240),shear=0.2,kind='rob')
+out.save('/home/claude/work/u335/charles-oliveira.jpg',quality=93)
+out.crop((140,95,330,140)).resize((760,180),Image.NEAREST).save('/home/claude/work/u335/z.png')

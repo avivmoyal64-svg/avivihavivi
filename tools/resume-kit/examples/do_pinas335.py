@@ -1,0 +1,22 @@
+from u335kit import *
+im=Image.open('/home/claude/work/u335/pinas_orig.jpg').convert('RGB')
+tpl=im.crop((200,400,350,632))
+GRN=(92,178,48)
+u=new_unit(tpl,(10,10,138,157),(42,147,108,183),(46,150,105,180),'KO',30,espn_face2('e5282842',False,cw=0.4,top=0.05,aspect=1.15),(0,190,150,232),'W',GRN,'EWERT',38,
+           scale=1.12,top_off=-0.02,name_bg='solid',lab_fill=(250,250,250))
+ua=np.asarray(u).copy(); ua[0:10,12:140]=ua[0:10,8:9]; u=Image.fromarray(ua)
+im.paste(u.crop((0,0,150,186)),(19,400))
+src=Image.open('/home/claude/work/u335/pinas_orig.jpg').convert('RGB')
+ImageDraw.Draw(im).rectangle([15,383,175,402],fill=tuple(int(v) for v in np.median(np.asarray(src.crop((2,383,14,402))).reshape(-1,3),axis=0)))
+d=ImageDraw.Draw(im)
+c=tuple(int(v) for v in np.median(np.asarray(im.crop((5,640,190,650))).reshape(-1,3),axis=0))
+d.rectangle([6,587,198,639],fill=c)
+draw_name(im,(19,592,169,632),'W',GRN,'EWERT',size=38,stroke=0,gap=8,ncolor=(242,242,242))
+# record 11-1-0 -> 12-1-0 ; career 11 wins / 10 TKO -> 12 / 11
+im.save('/home/claude/work/u335/damian-pinas.jpg',quality=93)
+im.crop((0,180,360,880)).save('/home/claude/work/u335/z.png')
+retext(im,(258,198,330,226),'12-1-0',28,(245,245,245),fill=(8,8,8),kind='rob',shear=0.25)
+retext(im,(25,279,52,306),'12',29,(245,245,245),fill=(2,2,2),kind='rob')
+retext(im,(86,279,114,306),'11',29,(245,245,245),fill=(2,2,2),kind='rob')
+im.save('/home/claude/work/u335/damian-pinas.jpg',quality=93)
+im.crop((0,180,360,330)).resize((720,300)).save('/home/claude/work/u335/z.png')
