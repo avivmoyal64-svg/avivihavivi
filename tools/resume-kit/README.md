@@ -3,6 +3,9 @@
 Updates the fighter "resume" pictures in `r/<slug>.jpg` after each UFC event.
 The owner reviews every picture before anything is pushed.
 
+## Standing rule: new fighters get a resume picture right away (owner, Dec 14 2026)
+When the owner asks to add a fighter, make that fighter's resume picture in the same job, without being asked again. Use the generated dark template (`examples/gen_profile.py`; `examples/do_top10.py` is a full example) and set `"res": "r/<slug>.jpg"` in `const D`. Get the fight history and opponent ESPN ids from ESPN's public core API, run from a Vercel Sandbox: `sports.core.api.espn.com/v2/sports/mma/athletes/<id>/eventlog`, then each competition's competitors and status.result. www.espn.com pages are bot-protected. Use UFC fights only and leave out Contender Series fights. Get opponent faces from `a.espncdn.com/i/headshots/mma/players/full/<id>.png` (this host works from the workspace). Look at every picture, push it, and then send the pictures to the owner.
+
 ## Workflow (run after each event)
 
 1. **Find the results.** In Supabase (project `tttzzoohurwuruhqijrx`), read
