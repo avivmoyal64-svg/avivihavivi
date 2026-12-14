@@ -17,3 +17,12 @@ The Claude workspace can't reach youtube.com, so the search runs in a **Vercel S
 Notes:
 - YouTube video pages need a login from the sandbox ("not a bot" check). Don't try to get around it. Captions and exact upload dates aren't available, so verification is channel ID + oEmbed.
 - Don't `pkill -f <name>` inside an `sh -c` command that contains the same name, because it kills itself.
+
+## Invisible pending list (new notable fights)
+After every event the weekly task picks notable fights for fighters who have a profile, and adds them to `pending.json`. These fights are **not shown on the site** until an official video is found; YouTube often uploads days or weeks after the event. Each pending item looks like `{fighter, opp, m, list: "hl"|"ff", chip, why, event, added}`. `jobs.js` searches pending items along with missing chips. When a video is found, `apply.js` adds the chip to that fighter's `hl`/`ff` array in `const D`, adds the YT link, and removes the item from `pending.json`. `seen_events.json` lists event ids that have already been reviewed.
+
+Owner's rules for choosing (Dec 14 2026):
+- **Full fight (`ff`)**: an ultra-entertaining fight (e.g. Fight of the Night), a first-round finish, or an extremely good win (finishing a champion or top-ranked opponent, a title-winning finish).
+- **Highlights (`hl`)**: career-defining fights, big wins (title fights, main events, wins over ranked or famous opponents, big upsets) and entertaining fights (Performance of the Night, back-and-forth wars). A Fight of the Night can go on the loser's profile too.
+- Skip routine wins and losses. Never add a chip the fighter already has.
+- Chip text follows that fighter's existing style: the opponent's name, or "Fighter vs. Opponent" if his chips are written that way. Add " 2"/" 3" for rematches, matching the numbering he already uses.

@@ -11,8 +11,13 @@ for(const arr of Object.values(D))for(const f of arr){
   if(c.includes(' vs. '))[a,b]=c.split(' vs. ');const mm=b.match(/^(.*) (\d)$/);if(mm){b=mm[1];m=mm[2]}
   const key=[norm(a),norm(b)].sort().join('|')+'#'+m;if(!jobs.has(key))jobs.set(key,{a,b,m,ff:false,keys:[]});
   const J=jobs.get(key);J.keys.push(f.n+'|'+c);if(t=='ff')J.ff=true}}
-const T=[],K={};let n=0;
-for(const j of jobs.values()){const id=String(n++);T.push([id,`${j.a} vs ${j.b}${j.m&&j.m!=='1'?' '+j.m:''}${j.ff?' full fight':''}`]);K[id]=j.keys}
+// invisible pending list: fights chosen by the weekly task, shown on the site only once an official video is found
+const P=JSON.parse(fs.readFileSync(require('path').join(__dirname,'pending.json'),'utf8'));
+P.forEach((p,i)=>{const key=[norm(p.fighter),norm(p.opp)].sort().join('|')+'#'+(p.m||'');
+ if(!jobs.has(key))jobs.set(key,{a:p.fighter,b:p.opp,m:p.m||'',ff:p.list==='ff',keys:[]});
+ const J=jobs.get(key);if(p.list==='ff')J.ff=true;(J.pend=J.pend||[]).push(i)});
+const T=[],K={},PK={};let n=0;
+for(const j of jobs.values()){const id=String(n++);T.push([id,`${j.a} vs ${j.b}${j.m&&j.m!=='1'?' '+j.m:''}${j.ff?' full fight':''}`]);K[id]=j.keys;if(j.pend)PK[id]=j.pend}
 gen.forEach((g,k)=>{T.push(['G'+k,g+' highlights']);K['G'+k]=[g+'|*']});
-fs.writeFileSync('t.json',JSON.stringify(T));fs.writeFileSync('keys.json',JSON.stringify(K));
-console.log('missing jobs',T.length,'(fights',jobs.size+', general',gen.length+')');
+fs.writeFileSync('t.json',JSON.stringify(T));fs.writeFileSync('keys.json',JSON.stringify(K));fs.writeFileSync('pkeys.json',JSON.stringify(PK));
+console.log('pending',P.length,'missing jobs',T.length,'(fights',jobs.size+', general',gen.length+')');
