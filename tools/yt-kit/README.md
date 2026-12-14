@@ -1,6 +1,6 @@
 # yt-kit: official YouTube videos for fight chips
 
-These scripts fill `const YT` in index.html (`"<fighter>|<chip text>": "<videoId>"`, plus `"<fighter>|*"` for the career-highlights video of a fighter with no chips). Only videos from official channels are used, checked by YouTube channel ID: UFC, UFC on Paramount+, UFC Fight Pass, UFC Español/Brasil/Eurasia/India, ESPN MMA, TNT Fight Sports, PFL, Bellator, ONE, RIZIN, KSW, LFA, Cage Warriors, CFFC and BRAVE. oEmbed then confirms each pick's author. This keeps out fan uploads, AI fakes and game simulations.
+These scripts fill `const YT` in index.html (`"<fighter>|<chip text>": "<videoId>"`, plus `"<fighter>|*"` for the career-highlights video of a fighter with no chips). Only videos from official channels are used, checked by YouTube channel ID: UFC, UFC on Paramount+, UFC Fight Pass, UFC Español/Brasil/Eurasia/India, ESPN MMA, TNT Fight Sports, PFL, Bellator, ONE, RIZIN, KSW, LFA, Cage Warriors, CFFC and BRAVE. oEmbed then confirms each pick's author and that the video is public: private, deleted or blocked videos fail oEmbed and are never used. This keeps out fan uploads, AI fakes and game simulations.
 
 The Claude workspace can't reach youtube.com, so the search runs in a **Vercel Sandbox** on the owner's account.
 - Team `team_h05qSueUeTfpFvO4fIc310n5`, project `prj_cPx5o5jdrqx3XCmxfyWKbdWNeJhD`.

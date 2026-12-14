@@ -10,7 +10,7 @@ for(const [id,x] of Object.entries(F)){if(!x.v)continue;
  let tries=[x,...(x.alts||[])];let chosen=null;
  for(const c of tries){let code='',a='';try{const o=cp.execFileSync('curl',['-s','-m','15','-w','\n%{http_code}','https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+c.v]).toString();const i=o.lastIndexOf('\n');code=o.slice(i+1);if(code==='200')a=JSON.parse(o.slice(0,i)).author_name}catch(e){code='err'}
   if(code==='200'&&!OKA.test(a)){c.reject='oembed author '+a;continue}
-  if(code==='404'||code==='400'){c.reject='gone '+code;continue}
+  if(code!=='200'){c.reject='not public/available (oEmbed '+code+')';continue} // private, deleted or blocked videos never pass
   c.oe=code==='200'?'ok:'+a:'embed-off('+code+')';chosen=c;break}
  if(!chosen){x.conf='NONE';x.v=null}else if(chosen!==x){Object.assign(x,{v:chosen.v,t:chosen.t,ch:chosen.ch,len:chosen.len,fl:[...(chosen.fl||[]),'alt'],conf:'CHECK'});x.oe=chosen.oe}else x.oe=chosen.oe;
  cnt[x.conf]=(cnt[x.conf]||0)+1}
