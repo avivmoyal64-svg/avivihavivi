@@ -1,1 +1,182 @@
-[]
+[
+ {
+  "fighter": "Amir Albazi",
+  "opp": "Alessandro Costa",
+  "m": "",
+  "list": "hl",
+  "chip": "Alessandro Costa",
+  "why": "Third-round KO win (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Amir Albazi",
+  "opp": "Kai Kara-France",
+  "m": "",
+  "list": "hl",
+  "chip": "Kai Kara-France",
+  "why": "Main-event win over a top contender (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "David Martinez",
+  "opp": "Rob Font",
+  "m": "",
+  "list": "hl",
+  "chip": "Rob Font",
+  "why": "Short-notice win over a ranked veteran (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "David Martinez",
+  "opp": "Marlon Vera",
+  "m": "",
+  "list": "hl",
+  "chip": "Marlon Vera",
+  "why": "Win over former title challenger in Mexico City (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Marcus McGhee",
+  "opp": "Jonathan Martinez",
+  "m": "",
+  "list": "hl",
+  "chip": "Jonathan Martinez",
+  "why": "UFC 309 win over a ranked opponent (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Marcus McGhee",
+  "opp": "Gaston Bolanos",
+  "m": "",
+  "list": "hl",
+  "chip": "Gaston Bolanos",
+  "why": "Second-round KO (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Marcus McGhee",
+  "opp": "Anthony Romero",
+  "m": "",
+  "list": "ff",
+  "chip": "Anthony Romero",
+  "why": "First-round TKO at UFC 332 (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Pat Sabatini",
+  "opp": "Lucas Almeida",
+  "m": "",
+  "list": "hl",
+  "chip": "Lucas Almeida",
+  "why": "Big win (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Pat Sabatini",
+  "opp": "Jonathan Pearce",
+  "m": "",
+  "list": "ff",
+  "chip": "Jonathan Pearce",
+  "why": "First-round submission (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Pat Sabatini",
+  "opp": "William Gomis",
+  "m": "",
+  "list": "hl",
+  "chip": "William Gomis",
+  "why": "UFC 328 win (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Anthony Hernandez",
+  "opp": "Roman Dolidze",
+  "m": "",
+  "list": "hl",
+  "chip": "Roman Dolidze",
+  "why": "Main-event submission in round 4 (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Anthony Hernandez",
+  "opp": "Michel Pereira",
+  "m": "",
+  "list": "hl",
+  "chip": "Michel Pereira",
+  "why": "Submission win over a ranked opponent (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Alonzo Menifield",
+  "opp": "Zhang Mingyang",
+  "m": "",
+  "list": "ff",
+  "chip": "Zhang Mingyang",
+  "why": "First-round finish, Fight of the Night (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Alonzo Menifield",
+  "opp": "Iwo Baraniewski",
+  "m": "",
+  "list": "hl",
+  "chip": "Iwo Baraniewski",
+  "why": "UFC 331 main event, broken thumb win (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Alonzo Menifield",
+  "opp": "Paul Craig",
+  "m": "",
+  "list": "hl",
+  "chip": "Paul Craig",
+  "why": "Performance of the Night (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Vitor Petrino",
+  "opp": "Thomas Petersen",
+  "m": "",
+  "list": "hl",
+  "chip": "Thomas Petersen",
+  "why": "Face-plant KO at UFC Rio (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Vitor Petrino",
+  "opp": "Serghei Spivac",
+  "m": "",
+  "list": "hl",
+  "chip": "Serghei Spivac",
+  "why": "Win over a ranked heavyweight (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Vitor Petrino",
+  "opp": "Modestas Bukauskas",
+  "m": "",
+  "list": "hl",
+  "chip": "Modestas Bukauskas",
+  "why": "One-punch KO (new top-10 profile)",
+  "event": "",
+  "added": "2026-12-14"
+ }
+]
