@@ -1,51 +1,11 @@
 [
  {
   "fighter": "Amir Albazi",
-  "opp": "Alessandro Costa",
-  "m": "",
-  "list": "hl",
-  "chip": "Alessandro Costa",
-  "why": "Third-round KO win (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Amir Albazi",
   "opp": "Kai Kara-France",
   "m": "",
   "list": "hl",
   "chip": "Kai Kara-France",
   "why": "Main-event win over a top contender (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "David Martinez",
-  "opp": "Rob Font",
-  "m": "",
-  "list": "hl",
-  "chip": "Rob Font",
-  "why": "Short-notice win over a ranked veteran (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "David Martinez",
-  "opp": "Marlon Vera",
-  "m": "",
-  "list": "hl",
-  "chip": "Marlon Vera",
-  "why": "Win over former title challenger in Mexico City (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Marcus McGhee",
-  "opp": "Jonathan Martinez",
-  "m": "",
-  "list": "hl",
-  "chip": "Jonathan Martinez",
-  "why": "UFC 309 win over a ranked opponent (new top-10 profile)",
   "event": "",
   "added": "2026-12-14"
  },
@@ -56,16 +16,6 @@
   "list": "hl",
   "chip": "Gaston Bolanos",
   "why": "Second-round KO (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Marcus McGhee",
-  "opp": "Anthony Romero",
-  "m": "",
-  "list": "ff",
-  "chip": "Anthony Romero",
-  "why": "First-round TKO at UFC 332 (new top-10 profile)",
   "event": "",
   "added": "2026-12-14"
  },
@@ -100,46 +50,6 @@
   "added": "2026-12-14"
  },
  {
-  "fighter": "Anthony Hernandez",
-  "opp": "Roman Dolidze",
-  "m": "",
-  "list": "hl",
-  "chip": "Roman Dolidze",
-  "why": "Main-event submission in round 4 (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Anthony Hernandez",
-  "opp": "Michel Pereira",
-  "m": "",
-  "list": "hl",
-  "chip": "Michel Pereira",
-  "why": "Submission win over a ranked opponent (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Alonzo Menifield",
-  "opp": "Zhang Mingyang",
-  "m": "",
-  "list": "ff",
-  "chip": "Zhang Mingyang",
-  "why": "First-round finish, Fight of the Night (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Alonzo Menifield",
-  "opp": "Iwo Baraniewski",
-  "m": "",
-  "list": "hl",
-  "chip": "Iwo Baraniewski",
-  "why": "UFC 331 main event, broken thumb win (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
   "fighter": "Alonzo Menifield",
   "opp": "Paul Craig",
   "m": "",
@@ -161,22 +71,72 @@
  },
  {
   "fighter": "Vitor Petrino",
-  "opp": "Serghei Spivac",
-  "m": "",
-  "list": "hl",
-  "chip": "Serghei Spivac",
-  "why": "Win over a ranked heavyweight (new top-10 profile)",
-  "event": "",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Vitor Petrino",
   "opp": "Modestas Bukauskas",
   "m": "",
   "list": "hl",
   "chip": "Modestas Bukauskas",
   "why": "One-punch KO (new top-10 profile)",
   "event": "",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Diego Lopes",
+  "opp": "Charles Oliveira",
+  "m": "",
+  "list": "ff",
+  "chip": "Charles Oliveira",
+  "why": "58-second KO of former champion in the main event, won the BMF title, Performance of the Night",
+  "event": "UFC 335: Oliveira vs. Lopes",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Alex Pereira",
+  "opp": "Sergei Pavlovich",
+  "m": "",
+  "list": "hl",
+  "chip": "Sergei Pavlovich",
+  "why": "Round-2 KO of the No. 3 heavyweight in the co-main, Performance of the Night",
+  "event": "UFC 335: Oliveira vs. Lopes",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Damian Pinas",
+  "opp": "Chris Ewert",
+  "m": "",
+  "list": "ff",
+  "chip": "Chris Ewert",
+  "why": "First-round TKO",
+  "event": "UFC 335: Oliveira vs. Lopes",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Navajo Stirling",
+  "opp": "Jiří Procházka",
+  "m": "",
+  "list": "ff",
+  "chip": "Jiří Procházka",
+  "why": "Main-event KO of the former champion, Performance of the Night",
+  "event": "UFC Fight Night: Procházka vs. Stirling",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Ciryl Gane",
+  "opp": "Josh Hokit",
+  "m": "",
+  "list": "ff",
+  "chip": "Josh Hokit",
+  "why": "Heavyweight title defense in the main event, Fight of the Night",
+  "event": "UFC 334: Gane vs. Hokit",
+  "added": "2026-12-14"
+ },
+ {
+  "fighter": "Josh Hokit",
+  "opp": "Ciryl Gane",
+  "m": "",
+  "list": "hl",
+  "chip": "Ciryl Gane",
+  "why": "Heavyweight title fight, Fight of the Night (loss)",
+  "event": "UFC 334: Gane vs. Hokit",
   "added": "2026-12-14"
  }
 ]
