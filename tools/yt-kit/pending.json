@@ -80,26 +80,6 @@
   "added": "2026-12-14"
  },
  {
-  "fighter": "Diego Lopes",
-  "opp": "Charles Oliveira",
-  "m": "",
-  "list": "ff",
-  "chip": "Charles Oliveira",
-  "why": "58-second KO of former champion in the main event, won the BMF title, Performance of the Night",
-  "event": "UFC 335: Oliveira vs. Lopes",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Alex Pereira",
-  "opp": "Sergei Pavlovich",
-  "m": "",
-  "list": "hl",
-  "chip": "Sergei Pavlovich",
-  "why": "Round-2 KO of the No. 3 heavyweight in the co-main, Performance of the Night",
-  "event": "UFC 335: Oliveira vs. Lopes",
-  "added": "2026-12-14"
- },
- {
   "fighter": "Damian Pinas",
   "opp": "Chris Ewert",
   "m": "",
@@ -117,26 +97,6 @@
   "chip": "Jiří Procházka",
   "why": "Main-event KO of the former champion, Performance of the Night",
   "event": "UFC Fight Night: Procházka vs. Stirling",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Ciryl Gane",
-  "opp": "Josh Hokit",
-  "m": "",
-  "list": "ff",
-  "chip": "Josh Hokit",
-  "why": "Heavyweight title defense in the main event, Fight of the Night",
-  "event": "UFC 334: Gane vs. Hokit",
-  "added": "2026-12-14"
- },
- {
-  "fighter": "Josh Hokit",
-  "opp": "Ciryl Gane",
-  "m": "",
-  "list": "hl",
-  "chip": "Ciryl Gane",
-  "why": "Heavyweight title fight, Fight of the Night (loss)",
-  "event": "UFC 334: Gane vs. Hokit",
   "added": "2026-12-14"
  }
 ]
