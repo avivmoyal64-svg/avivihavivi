@@ -32,44 +32,44 @@ function ensure() {
   if ($("pty")) return;
   const st = document.createElement("style");
   st.textContent = `
-#pty{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%),#1f2024;color:var(--tx,#f2f2f2);padding-top:env(safe-area-inset-top,0px)}
+#pty{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%),var(--bg);color:var(--tx,#f2f2f2);padding-top:env(safe-area-inset-top,0px)}
 #pty.on{display:flex}
-.pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #4d4e55;background:rgba(31,32,36,.92)}
+.pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--gl)}
 .pth h2{margin:0;flex:1;font:italic 900 24px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:1.2px;background:linear-gradient(90deg,var(--red),var(--red2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid #6b6c75;color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
+.ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid var(--ln2);color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
 .ptbk.lv{border-color:var(--red2);color:#ffb4b4}
 #ptb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 18px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
 #ptb .dlbox:first-child{margin-top:0}
-.ptbig{margin:14px 0;padding:24px 16px;text-align:center;background:linear-gradient(160deg,#34353b,#26272b);border:2px solid var(--gold);border-inline-start:10px solid var(--red2)}
+.ptbig{margin:14px 0;padding:24px 16px;text-align:center;background:radial-gradient(90% 120% at 50% 0,rgba(var(--rgbg),.2),transparent 70%),linear-gradient(160deg,var(--s3),var(--s1));border:1px solid var(--gold)}
 .ptbig i{display:block;font-style:normal;font-size:54px}
 .ptbig h3{margin:6px 0 4px;font:italic 900 38px/1 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px}
-.ptbig p{margin:6px 0 0;color:#cfcfd6;font:16px/1.4 Barlow,Heebo,Arial,sans-serif}
+.ptbig p{margin:6px 0 0;color:var(--tx2);font:16px/1.4 Barlow,Heebo,Arial,sans-serif}
 .ptcd{display:block;margin-top:10px;font:italic 900 56px/1 "Barlow Condensed","Heebo",Arial,sans-serif;color:var(--gold)}
-.ptbar{height:6px;background:#3a3b42;margin:6px 0 12px}.ptbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2))}
-.ptseat{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;background:#2c2d32;border:1px solid #4d4e55}
+.ptbar{height:6px;background:var(--s3);margin:6px 0 12px}.ptbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2))}
+.ptseat{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;background:var(--s2);border:1px solid var(--ln)}
 .ptseat .ga{flex:none}.ptseat>div{flex:1;min-width:0}.ptseat b{display:block;font:700 18px Barlow,Heebo,Arial,sans-serif}.ptseat small{color:var(--mut);font:14px Barlow,Heebo,Arial,sans-serif}
 .ptseat.ok{border-color:var(--grn)}.ptseat em{font-style:normal;font:700 14px Barlow,Heebo,Arial,sans-serif;color:var(--mut)}.ptseat.ok em{color:var(--grn)}
-.ptvote{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:10px 0;padding:18px 16px;background:linear-gradient(160deg,#34353b,#26272b);border:2px solid #5a5b63;text-align:center;color:#fff}
+.ptvote{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:10px 0;padding:18px 16px;background:linear-gradient(160deg,var(--s3),var(--s1));border:2px solid var(--ln2);text-align:center;color:#fff}
 .ptvote.me{border-color:var(--gold);box-shadow:0 0 22px rgba(var(--rgb),.45)}
 .ptvg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ptvg .ptvote{margin:0;padding:14px 6px}.ptvg .ptvote b{font-size:22px}.ptvote i{display:block;font-style:normal;font-size:44px}.ptvote b{display:block;font:italic 900 30px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.6px}
-.ptvote span{display:block;margin-top:4px;color:#cfcfd6;font:15px/1.35 Barlow,Heebo,Arial,sans-serif}.ptvote em{display:block;margin-top:8px;font:700 15px Barlow,Heebo,Arial,sans-serif;font-style:normal;color:var(--gold)}
-.ptf{position:sticky;top:-14px;z-index:3;display:flex;gap:14px;align-items:center;margin:-14px -14px 12px;padding:12px 14px;background:#26272b;border-bottom:2px solid var(--gold)}
-.ptf>i{flex:none;width:92px;height:116px;background:#3a3b42 center top/cover no-repeat;border:1px solid #6b6c75}
+.ptvote span{display:block;margin-top:4px;color:var(--tx2);font:15px/1.35 Barlow,Heebo,Arial,sans-serif}.ptvote em{display:block;margin-top:8px;font:700 15px Barlow,Heebo,Arial,sans-serif;font-style:normal;color:var(--gold)}
+.ptf{position:sticky;top:-14px;z-index:3;display:flex;gap:14px;align-items:center;margin:-14px -14px 12px;padding:12px 14px;background:var(--s1);border-bottom:2px solid var(--gold)}
+.ptf>i{flex:none;width:92px;height:116px;background:var(--s3) center top/cover no-repeat;border:1px solid var(--ln2)}
 .ptf.q>i{display:grid;place-items:center;font:italic 900 64px "Barlow Condensed",Arial,sans-serif;color:#777;font-style:normal}
 .ptf b{display:block;font:italic 900 26px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
-.ptf small{display:block;color:#cfcfd6;font:14px/1.4 Barlow,Heebo,Arial,sans-serif}.ptf .tg{margin-top:6px;color:var(--gold);font-weight:700}
+.ptf small{display:block;color:var(--tx2);font:14px/1.4 Barlow,Heebo,Arial,sans-serif}.ptf .tg{margin-top:6px;color:var(--gold);font-weight:700}
 .ptrole{margin:0 0 12px;padding:12px 14px;font:700 17px/1.3 Barlow,Heebo,Arial,sans-serif;border-inline-start:6px solid var(--grn);background:#233127}
-.ptrole.imp{border-color:var(--red2);background:#3a2323}
+.ptrole.imp{border-color:var(--red2);background:var(--rs)}
 .ptin{display:flex;gap:8px;margin:10px 0}.ptin .gpq{flex:1;font-size:18px}
-.ptgo{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 18px;background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;font:italic 900 19px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.ptgo{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 18px;background:var(--foil);color:var(--ink);font:italic 900 19px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}
 .ptgo:disabled{opacity:.5}
-.ptopt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:8px 0;padding:16px 14px;text-align:center;background:#2c2d32;border:2px solid #5a5b63;color:#fff;font:italic 900 20px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px}
-.ptopt small{display:block;margin-top:2px;font:14px Barlow,Heebo,Arial,sans-serif;text-transform:none;letter-spacing:0;font-style:normal;color:#cfcfd6}
+.ptopt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:8px 0;padding:16px 14px;text-align:center;background:var(--s2);border:2px solid var(--ln2);color:#fff;font:italic 900 20px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px}
+.ptopt small{display:block;margin-top:2px;font:14px Barlow,Heebo,Arial,sans-serif;text-transform:none;letter-spacing:0;font-style:normal;color:var(--tx2)}
 .ptopt.s{border-color:var(--grn)}.ptopt.me{border-color:var(--gold);background:#3a2f1f}.ptopt:disabled{opacity:.55}
-.ptcl{display:flex;gap:10px;align-items:baseline;padding:10px 12px;margin:6px 0;background:#2c2d32;border:1px solid #4d4e55}.ptcl span{flex:1;min-width:0;color:#cfcfd6;font:15px Barlow,Heebo,Arial,sans-serif}.ptcl b{font:italic 900 24px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;color:#fff}
+.ptcl{display:flex;gap:10px;align-items:baseline;padding:10px 12px;margin:6px 0;background:var(--s2);border:1px solid var(--ln)}.ptcl span{flex:1;min-width:0;color:var(--tx2);font:15px Barlow,Heebo,Arial,sans-serif}.ptcl b{font:italic 900 24px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;color:#fff}
 .ptsb{margin:14px 0}.ptsb .ptseat b{font-size:17px}.ptsb .ptseat strong{font:italic 900 30px "Barlow Condensed",Arial,sans-serif;color:var(--gold)}.ptsb .ptseat em{color:var(--grn);font-weight:700}
-.ptrow{padding:10px 12px;margin:6px 0;background:#2c2d32;border:1px solid #4d4e55;display:flex;gap:10px;align-items:center}.ptrow>div{flex:1;min-width:0}.ptrow b{display:block;font:700 16px Barlow,Heebo,Arial,sans-serif}.ptrow small{display:block;color:var(--mut);font:13px Barlow,Heebo,Arial,sans-serif}.ptrow strong{font:italic 900 26px "Barlow Condensed",Arial,sans-serif;color:var(--gold)}.ptrow.w{border-color:var(--grn)}
-.ptmsg{margin:8px 0;padding:10px 12px;background:#3a2323;border-inline-start:5px solid var(--red2);font:15px Barlow,Heebo,Arial,sans-serif}
+.ptrow{padding:10px 12px;margin:6px 0;background:var(--s2);border:1px solid var(--ln);display:flex;gap:10px;align-items:center}.ptrow>div{flex:1;min-width:0}.ptrow b{display:block;font:700 16px Barlow,Heebo,Arial,sans-serif}.ptrow small{display:block;color:var(--mut);font:13px Barlow,Heebo,Arial,sans-serif}.ptrow strong{font:italic 900 26px "Barlow Condensed",Arial,sans-serif;color:var(--gold)}.ptrow.w{border-color:var(--grn)}
+.ptmsg{margin:8px 0;padding:10px 12px;background:var(--rs);border-inline-start:5px solid var(--red2);font:15px Barlow,Heebo,Arial,sans-serif}
 #ptinv{position:fixed;z-index:66;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);max-width:560px;margin:0 auto;animation:invUp .45s cubic-bezier(.2,1.2,.3,1) both}`;
   document.head.appendChild(st);
   const el = document.createElement("div"); el.id = "pty"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Party games");

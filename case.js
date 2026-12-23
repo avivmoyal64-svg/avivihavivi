@@ -79,7 +79,7 @@ const left = () => { const ms = ST && ST.next_at ? Date.parse(ST.next_at) - Date
 window.caseCard = () => {
   if (!CASEOK || !ME) return "";
   const n = stk(), open = !n;
-  return `<button class="hcard${open ? "" : " cshot"}" onclick="openPage('case')"><i>🎁</i><span><b>Daily case${n > 1 ? " · " + n : ""}</b><small>${open ? "Next free case in " + esc(left() || "a moment") : n > 1 ? "You have " + n + " cases waiting!" : "Your free case is ready!"}</small></span><em>›</em></button>`;
+  return `<button class="hcard${open ? "" : " cshot"}" onclick="openPage('case')"><i>${ico("case")}</i><span><b>Daily case${n > 1 ? " · " + n : ""}</b><small>${open ? "Next free case in " + esc(left() || "a moment") : n > 1 ? "You have " + n + " cases waiting!" : "Your free case is ready!"}</small></span><em>›</em></button>`;
 };
 
 /* ---------- page ---------- */
@@ -225,11 +225,12 @@ window.caseShow = function () {
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion:reduce)").matches; } catch (e) { return false; } };
 function spin(strip, vw, target, dur, buzz) {
   return new Promise(done => {
-    const t0 = performance.now(); let lastIdx = -1, lastV = 0;
+    const t0 = performance.now(); let lastIdx = -1, lastV = 0, px = 0, pt0 = t0, lean = 0;
     const ease = x => 1 - Math.pow(1 - x, 4);
     const step = now => {
       const t = Math.min(1, (now - t0) / dur), x = target * ease(t);
-      strip.style.transform = "translate3d(" + (-x) + "px,0,0)";
+      const v = (x - px) / Math.max(1, now - pt0); px = x; pt0 = now; lean += (Math.min(11, v * 2.1) - lean) * .2;   /* the reel leans with its speed */
+      strip.style.transform = "translate3d(" + (-x) + "px,0,0)" + (t < 1 && lean > .15 ? " skewX(" + (-lean).toFixed(2) + "deg)" : "");
       const idx = Math.floor((x + vw / 2) / TW);
       if (idx !== lastIdx) {                       /* a prize passes the pointer: tick */
         lastIdx = idx;
@@ -343,13 +344,13 @@ function fab() {
   }
   const n = stk();
   b.hidden = false;
-  b.innerHTML = `🎁${n ? `<b>${n > 99 ? "99+" : n}</b>` : ""}`;
+  b.innerHTML = `${ico("case")}${n ? `<b>${n > 99 ? "99+" : n}</b>` : ""}`;
   b.classList.toggle("has", n > 0);
   b.title = n ? n + " daily case" + (n === 1 ? "" : "s") + " ready" : "Daily case";
   b.setAttribute("aria-label", b.title);
   /* sit to the left of whichever of the music / Christmas buttons are showing */
   let right = 14;
-  ["vgm", "xmb"].forEach(id => { const e = $(id); if (e && !e.hidden && getComputedStyle(e).display !== "none") right += 58; });
+  ["vgm", "xmb", "nyb"].forEach(id => { const e = $(id); if (e && !e.hidden && getComputedStyle(e).display !== "none") right += 58; });
   b.style.right = right + "px";
 }
 setInterval(fab, 1000);

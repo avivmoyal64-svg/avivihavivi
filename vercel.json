@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/v/(.*)",
+      "source": "/h/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/p/(.*)",
+      "source": "/(p|f)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "source": "/audio/(.*)",
+      "source": "/(audio|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

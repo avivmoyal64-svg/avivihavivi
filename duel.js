@@ -299,7 +299,7 @@ const myTurn = () => G.filter(g => g.a === ME && g.status === "active" && g.read
 window.duelCard = () => {
   if (!OK || !ME) return "";
   const n = mineTodo().length, t = myTurn().length;
-  return `<button class="hcard${n || t ? " cshot" : ""}" onclick="openPage('duel')"><i>⚔️</i><span><b>Trivia duel</b><small>${n ? (n === 1 ? "1 player challenged you!" : n + " players challenged you!") : t ? "Your duel is ready to play!" : "Challenge a player · winner gets 5 coins"}</small></span><em>›</em></button>`;
+  return `<button class="hcard${n || t ? " cshot" : ""}" onclick="openPage('duel')"><i>${ico("duel")}</i><span><b>Trivia duel</b><small>${n ? (n === 1 ? "1 player challenged you!" : n + " players challenged you!") : t ? "Your duel is ready to play!" : "Challenge a player · winner gets 5 coins"}</small></span><em>›</em></button>`;
 };
 window.duelBtn = id => (!OK || !ME || id === ME) ? "" : `<div class="fvt"><div><small>Trivia duel</small><b>Challenge this player</b></div><button class="fvb" type="button" onclick="duelGo('${esc(id)}')">⚔️ Challenge</button></div>`;
 window.duelGo = id => { try { $("pf").close(); } catch (e) {} CH = { to: id, step: "mode" }; MSG = ""; openPage("duel"); };

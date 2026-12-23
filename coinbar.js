@@ -28,23 +28,25 @@ function burst(gain) {
   const L = lab.animate ? lab.animate([{ transform: "translate(-50%,10px) scale(.6)", opacity: 0 }, { transform: "translate(-50%,-6px) scale(1.15)", opacity: 1, offset: .25 }, { transform: "translate(-50%,-30px) scale(1)", opacity: 1, offset: .75 }, { transform: "translate(-50%,-50px) scale(.95)", opacity: 0 }], { duration: 1700, easing: "ease-out" }) : null;
   setTimeout(() => lab.remove(), 1800);
   if (calm() || !lab.animate) return;
-  const n = Math.min(16, 6 + Math.round(Math.log2(gain + 1) * 1.6)), cx = innerWidth / 2, cy = innerHeight * 0.42;
+  const n = Math.min(18, 7 + Math.round(Math.log2(gain + 1) * 1.7)), cx = innerWidth / 2, cy = innerHeight * 0.42;
+  const ring = document.createElement("i"); ring.className = "cfxr"; ring.style.left = cx + "px"; ring.style.top = cy + "px"; document.body.appendChild(ring);
+  ring.animate([{ transform: "translate(-50%,-50%) scale(.1)", opacity: .95 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => ring.remove();
+  setTimeout(() => ring.remove(), 1200);
   for (let i = 0; i < n; i++) {
     const c = document.createElement("i");
     c.className = "coin cfx"; c.setAttribute("aria-hidden", "true");
     c.style.left = cx + "px"; c.style.top = cy + "px";
     document.body.appendChild(c);
-    const ang = Math.random() * Math.PI * 2, rad = 40 + Math.random() * 90, mx = Math.cos(ang) * rad, my = Math.sin(ang) * rad - 30;
-    const dl = i * 55, a = c.animate([
-      { transform: "translate(-50%,-50%) scale(.2)", opacity: 0 },
-      { transform: `translate(calc(-50% + ${mx}px),calc(-50% + ${my}px)) scale(1) rotateY(180deg)`, opacity: 1, offset: .35 },
-      { transform: `translate(calc(-50% + ${tx - cx}px),calc(-50% + ${ty - cy}px)) scale(.55) rotateY(540deg)`, opacity: 1, offset: .95 },
-      { transform: `translate(calc(-50% + ${tx - cx}px),calc(-50% + ${ty - cy}px)) scale(.2)`, opacity: 0 }
-    ], { duration: 1100, delay: dl, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
-    a.onfinish = () => c.remove();
+    const ang = i / n * Math.PI * 2 + Math.random() * .5, rad = 70 + Math.random() * 95, mx = Math.cos(ang) * rad, my = Math.sin(ang) * rad * .8 - 34, dx = tx - cx, dy = ty - cy;
+    const dl = i * 42, a = c.animate([
+      { transform: "translate(-50%,-50%) scale(.1)", opacity: 0, easing: "cubic-bezier(.16,1,.3,1)" },
+      { transform: `translate(calc(-50% + ${mx}px),calc(-50% + ${my}px)) scale(1.25) rotateY(260deg)`, opacity: 1, offset: .42, easing: "cubic-bezier(.55,0,.85,.3)" },
+      { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.6) rotateY(900deg)`, opacity: 1, offset: .97 },
+      { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.3)`, opacity: 0 }
+    ], { duration: 1250, delay: dl, fill: "both" });
+    a.onfinish = () => { c.remove(); try { el.animate([{ transform: "scale(1)" }, { transform: "scale(1.13)" }, { transform: "scale(1)" }], { duration: 170, easing: "ease-out" }); } catch (e) {} };
     setTimeout(() => c.remove(), 2600 + dl);
   }
-  try { el.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)", offset: .5 }, { transform: "scale(1)" }], { duration: 420, delay: 750, easing: "ease-out" }); } catch (e) {}
 }
 window.coinFx = burst;
 

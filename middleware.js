@@ -14,19 +14,21 @@ const same = (a, b) => { if (a.length !== b.length) return false; let d = 0; for
 const page = (msg, status = 200) =>
   new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Private</title>
-<style>*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:#26272b;color:#f2f2f2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
-.bg{position:fixed;inset:0;background:url(/gate-bg.jpg) center 30%/cover no-repeat}
-.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,39,43,.15) 0%,rgba(38,39,43,.25) 45%,rgba(38,39,43,.92) 100%),linear-gradient(180deg,rgba(40,40,46,.25),rgba(38,39,43,.55))}
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#09080b;color:#f7f1e5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;background:url(/gate-bg.jpg) center 30%/cover no-repeat;animation:z 24s ease-out both}@keyframes z{from{transform:scale(1.09)}to{transform:none}}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,8,11,.1) 0%,rgba(9,8,11,.35) 45%,rgba(9,8,11,.95) 100%),linear-gradient(180deg,rgba(9,8,11,.35),rgba(9,8,11,.6))}
 .wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end;padding:0 6vw}
-form{width:min(360px,88vw);padding:28px;border-radius:16px;background:rgba(52,53,59,.94);backdrop-filter:blur(6px);border:1px solid #ffffff22;border-top:3px solid #d20a0a;text-align:center;box-shadow:0 18px 50px #0008}
-h1{font-size:18px;margin:0 0 6px;letter-spacing:.08em;text-transform:uppercase}p{margin:0 0 16px;font-size:13px;color:#a1a1a8}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:#2f3035;color:#fff;font-size:16px;margin-bottom:10px}
-button{width:100%;padding:12px;border:0;border-radius:10px;background:#d20a0a;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-button:hover{background:#ff3b3b}.e{color:#ff8a98;font-size:13px;margin-bottom:10px}a{color:#ff3b3b;font-size:12px}
+form{--c:18px;position:relative;isolation:isolate;width:min(380px,90vw);padding:34px 28px 24px;text-align:center;background:linear-gradient(155deg,#fff2cc,rgba(233,200,125,.3) 26%,rgba(233,200,125,.16) 70%,#e9c87d);animation:u 1s cubic-bezier(.16,1,.3,1) both}@keyframes u{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+form,form:before{clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+form:before{content:"";--c:17.4px;position:absolute;inset:1px;z-index:-1;background:radial-gradient(120% 220px at 50% 0,rgba(233,200,125,.2),transparent 70%),#131016}
+h1{font:800 25px/1.15 Cinzel,"Times New Roman",serif;margin:0 0 8px;letter-spacing:.05em;text-transform:uppercase;color:#e9c87d;background:linear-gradient(180deg,#fff2cc 6%,#e9c87d 46%,#946829 64%,#fff2cc 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}p{margin:0 0 18px;font-size:14px;color:#c9beab}
+input{width:100%;padding:14px;border-radius:0;border:1px solid #6e5b3b;background:#0d0b10;color:#fff;font-size:16px;margin-bottom:12px;outline:0;transition:border-color .2s,box-shadow .2s}input:focus{border-color:#e9c87d;box-shadow:0 0 0 4px rgba(233,200,125,.15)}
+button{width:100%;padding:14px;border:0;background:linear-gradient(100deg,#946829,#e9c87d 26%,#fff2cc 46%,#e9c87d 62%,#946829 84%,#e9c87d);color:#1c1304;font-size:16px;font-weight:800;letter-spacing:.06em;cursor:pointer;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}.e{color:#ff9a90;font-size:14px;margin-bottom:12px}a{color:#e9c87d;font-size:12px}
 .cr{position:fixed;left:10px;bottom:6px;font-size:10px;color:#ffffffaa;text-shadow:0 1px 3px #000}
-@media(max-width:700px){.bg{bottom:auto;height:58vh;background-position:center 20%}.bg:after{background:linear-gradient(180deg,rgba(40,40,46,.1) 40%,#26272b 100%)}
-.wrap{align-items:flex-end;justify-content:center;padding:0 0 4vh}}</style></head><body><div class="bg"></div><div class="wrap">
+@media(max-width:700px){.bg{bottom:auto;height:62vh;background-position:center 20%}.bg:after{background:linear-gradient(180deg,rgba(9,8,11,.15) 40%,#09080b 100%)}
+.wrap{align-items:flex-end;justify-content:center;padding:0 0 5vh}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></head><body><div class="bg"></div><div class="wrap">
 <form method="POST" action="/__login"><h1>Private site</h1><p>Enter the password to continue.</p>${msg ? `<div class="e">${msg}</div>` : ""}
 <input type="password" name="pw" placeholder="Password" autocomplete="current-password" autofocus required><button>Enter</button>
 <p style="margin-top:14px">Don't have the password? Ask Aviv</p>

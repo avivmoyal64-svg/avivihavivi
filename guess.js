@@ -213,7 +213,7 @@ window.guessShow = function () {
 /* ---------- home card, invite pop-up, refresh ---------- */
 window.guessCard = () => {
   const n = OK && ME ? invitesIn().length : 0, t = OK && ME ? myTurn().length : 0;
-  return `<button class="hcard${n || t ? " cshot" : ""}" onclick="openPage('guess')"><i>🕵️</i><span><b>Guess the fighter</b><small>${n ? (n === 1 ? "1 player challenged you!" : n + " players challenged you!") : t ? "Your guessing game is ready!" : ST.played ? "Best score " + ST.best + " · " + ST.won + " solved" : "10 clues · who is the mystery fighter?"}</small></span><em>›</em></button>`;
+  return `<button class="hcard${n || t ? " cshot" : ""}" onclick="openPage('guess')"><i>${ico("guess")}</i><span><b>Guess the fighter</b><small>${n ? (n === 1 ? "1 player challenged you!" : n + " players challenged you!") : t ? "Your guessing game is ready!" : ST.played ? "Best score " + ST.best + " · " + ST.won + " solved" : "10 clues · who is the mystery fighter?"}</small></span><em>›</em></button>`;
 };
 function ui() {
   let el = $("gqinv");

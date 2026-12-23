@@ -24,7 +24,7 @@ if(!HE)return;
 
 document.documentElement.lang="he";document.documentElement.dir="rtl";
 document.title="סגל לוחמי UFC";
-function fixH1(){var h=document.querySelector("#hc h1");if(h&&!h.dataset.he){h.dataset.he=1;h.innerHTML="<span>סגל</span> לוחמי UFC"}}
+function fixH1(){var h=document.querySelector("#hc h1");if(h&&!h.dataset.he){h.dataset.he=1;h.innerHTML="<small>UFC</small> <span>סגל</span> <span>הלוחמים</span>"}}
 
 /* ---------- vocabulary (case-insensitive) ---------- */
 var TM={
@@ -38,6 +38,7 @@ var TM={
 
 /* ---------- exact UI strings ---------- */
 var X={
+"Gold":"זהב","Scroll":"גללו","Happy New Year":"שנה אזרחית טובה","Countdown to midnight":"ספירה לאחור לחצות","Days":"ימים","Hours":"שעות","Min":"דקות","Sec":"שניות","Theme":"ערכת נושא","Classic":"קלאסי","Christmas":"כריסמס","Switch to the 2027 theme":"מעבר לערכת 2027","Back to the normal theme":"חזרה לעיצוב הרגיל","Switch to the Christmas theme":"מעבר לערכת כריסמס",
 "Hot take":"דעה חמה","Comments":"תגובות","Post":"פרסום","Write a comment…":"כתבו תגובה…","No comments yet. Be the first.":"אין תגובות עדיין. היו הראשונים.","just now":"הרגע","Delete":"מחיקה","Could not delete the comment.":"לא ניתן היה למחוק את התגובה.","Shop":"חנות","Emojis, color themes & stickers":"אימוג'ים, ערכות צבעים ומדבקות","Emojis, color themes &amp; stickers":"אימוג'ים, ערכות צבעים ומדבקות","Your wallet":"הארנק שלכם","Spending coins does not lower your rank.":"הוצאת מטבעות לא מורידה את הדירוג שלכם.","Reaction emojis":"אימוג'י תגובה","Use them to react to other players' picks.":"השתמשו בהם כדי להגיב לבחירות של שחקנים אחרים.","Color themes":"ערכות צבעים","Stickers":"מדבקות","A sticker sits next to your name for everyone to see.":"מדבקה מופיעה ליד השם שלכם לעיני כולם.","Owned":"בבעלותכם","In use":"בשימוש","Use":"שימוש","Red":"אדום","Pink":"ורוד","Blue":"כחול","Green":"ירוק","Like":"לייק","Thumbs up":"אגודל למעלה","Fire":"אש","Laugh":"צחוק","Clap":"מחיאות כפיים","Eyes":"עיניים","Skull":"גולגולת","Clown":"ליצן","Shocked":"הלם","Ice cold":"קר כקרח","Rocket":"רקטה","Crown":"כתר","Goat":"עז","React":"הגיבו","Remove my reaction":"הסרת התגובה שלי","More emojis are in the Shop on the home screen.":"עוד אימוג'ים בחנות במסך הבית.","Log in to use the shop.":"התחברו כדי להשתמש בחנות.","The shop is not open yet.":"החנות עדיין לא נפתחה.","Not enough coins.":"אין מספיק מטבעות.","You already own this.":"כבר יש לכם את זה.","Gift":"מתנה","complete!":"הושלמה!","Your gift: 100 coins added to your total.":"המתנה שלכם: 100 מטבעות נוספו לסך שלכם.","Collect":"קבלו","🎉 GOAT list complete! +100 coins added.":"🎉 רשימת ה-GOAT הושלמה! נוספו 100 מטבעות.","Fill all 20 spots for the first time and get 100 coins.":"מלאו את כל 20 המקומות בפעם הראשונה וקבלו 100 מטבעות.","🔔 Notifications":"🔔 התראות","🔔 Notifications: on":"🔔 התראות: פעילות","Notifications":"התראות","Turn on notifications":"הפעלת התראות","Turn off notifications":"כיבוי התראות",
 "On iPhone: first tap Share, then Add to Home Screen, open the app from your Home Screen, and turn notifications on there.":"באייפון: קודם לחצו על שיתוף ואז על הוספה למסך הבית, פתחו את האפליקציה ממסך הבית והפעילו שם את ההתראות.",
 "This browser does not support notifications.":"הדפדפן הזה לא תומך בהתראות.",
@@ -624,9 +625,9 @@ var P=[
  [/^Fight (\d) of (\d)$/,function(m){return "קרב "+m[1]+" מתוך "+m[2]}],
  [/^(.+) beat (.+)$/,function(m){return m[1]+" ניצח/ה את "+m[2]}],
  [/^Round (\d)$/,function(m){return "סיבוב "+m[1]}],
- [/^(\d) of 2 picked\. They get an invite and a notification\.$/,function(m){return "$1 מתוך 2 נבחרו. הם מקבלים הזמנה והתראה."}],
- [/^(\d) of 3 voted$/,function(m){return "$1 מתוך 3 הצביעו"}],
- [/^(\d+) votes?( · .*)?$/,function(m){return "$1 קולות"+(m[2]||"")}],
+ [/^(\d) of 2 picked\. They get an invite and a notification\.$/,function(m){return m[1]+" מתוך 2 נבחרו. הם מקבלים הזמנה והתראה."}],
+ [/^(\d) of 3 voted$/,function(m){return m[1]+" מתוך 3 הצביעו"}],
+ [/^(\d+) votes?( · .*)?$/,function(m){return (m[1]==="1"?"קול אחד":m[1]+" קולות")+(m[2]||"")}],
  [/^Round (\d) of (\d)$/,function(m){return "סיבוב "+m[1]+" מתוך "+m[2]}],
  [/^Round (\d) of (\d) · (.*)$/,function(m){return "סיבוב "+m[1]+" מתוך "+m[2]+" · "+m[3]}],
  [/^Locked in: you play it straight\. Waiting for the others…$/,function(m){return "ננעל: אתם משחקים ישר. ממתינים לאחרים…"}],
@@ -769,6 +770,7 @@ var P=[
  [/^Your top 20 fighters of all time\. (\d+) of (\d+) filled\. Other players can see your list on your profile\.$/,function(m){return "20 הלוחמים הטובים בכל הזמנים שלכם. "+m[1]+" מתוך "+m[2]+" מולאו. שחקנים אחרים יכולים לראות את הרשימה בפרופיל שלכם."}],
  [/^now #(\d+)$/,function(m){return "כרגע #"+m[1]}],
  [/^Add "(.+)"$/,function(m){return "הוספת \""+m[1]+"\""}],
+ [/^(.+) starts in$/,function(m){return m[1]+" מתחיל בעוד"}],
  [/^(\d+) fighters?$/,function(m){return m[1]+" לוחמים"}],
  [/^(\d+) picks?$/,function(m){return m[1]+" בחירות"}],
  [/^(\d+) of (\d+) picked$/,function(m){return "נבחרו "+m[1]+" מתוך "+m[2]}],
