@@ -63,37 +63,37 @@ function ensure() {
   if ($("fl")) return;
   const st = document.createElement("style");
   st.textContent = `
-#fl{position:fixed;inset:0;z-index:411;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%) #1f2024}
+#fl{position:fixed;inset:0;z-index:411;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%) var(--bg)}
 #fl.on{display:flex}
-#fl .pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #4d4e55;background:rgba(31,32,36,.92)}
+#fl .pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--gl)}
 #fl .pth h2{margin:0;flex:1;font:italic 900 24px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:1.2px;background:linear-gradient(90deg,var(--red),var(--red2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-#fl .ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid #6b6c75;color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
+#fl .ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid var(--ln2);color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
 #fl .ptbk.lv{border-color:var(--red2);color:#ffb4b4}
 #flb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 22px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
-.flcd{display:grid;place-items:center;height:min(52vh,420px);margin:6px 0;background:#2c2d32;border:2px solid #4d4e55;text-align:center;font:italic 900 120px "Barlow Condensed",Arial,sans-serif;color:#fff}
+.flcd{display:grid;place-items:center;height:min(52vh,420px);margin:6px 0;background:var(--s2);border:2px solid var(--ln);text-align:center;font:italic 900 120px "Barlow Condensed",Arial,sans-serif;color:#fff}
 .flcd small{display:block;font:700 16px Barlow,Heebo,Arial,sans-serif;color:var(--mut);letter-spacing:.6px;text-transform:uppercase}
 .flq{margin:2px 0 8px;text-align:center;font:italic 900 24px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px}
 .flq small{display:block;margin-top:2px;font:15px Barlow,Heebo,Arial,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;color:var(--mut)}
 .flpr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
-.flpr div{background:#2c2d32;border:1px solid #4d4e55;padding:6px 10px;font:700 14px Barlow,Heebo,Arial,sans-serif;color:var(--mut)}
+.flpr div{background:var(--s2);border:1px solid var(--ln);padding:6px 10px;font:700 14px Barlow,Heebo,Arial,sans-serif;color:var(--mut)}
 .flpr div b{display:flex;justify-content:space-between;color:#fff;font:italic 900 18px "Barlow Condensed","Heebo",Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
-.flpr i{display:flex;gap:3px;margin-top:4px}.flpr i u{flex:1;height:6px;background:#4a4b53;text-decoration:none}.flpr i u.on{background:var(--grn)}.flpr .op i u.on{background:var(--red2)}
+.flpr i{display:flex;gap:3px;margin-top:4px}.flpr i u{flex:1;height:6px;background:var(--ln);text-decoration:none}.flpr i u.on{background:var(--grn)}.flpr .op i u.on{background:var(--red2)}
 .flbd{position:relative;display:flex;gap:0;justify-content:space-between}
 .flc{display:flex;flex-direction:column;gap:7px}.flc.fl-l{flex:1;min-width:0;margin-inline-end:54px}.flc.fl-r{flex:none;width:92px}
 .flln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.flf,.flg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:52px;background:#2c2d32;border:2px solid #5a5b63;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative}
+.flf,.flg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:52px;background:var(--s2);border:2px solid var(--ln2);color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative}
 .flf:active,.flg:active{transform:scale(.98)}
 .flf{gap:9px;padding:0 10px 0 0;overflow:hidden}
-.flf .ph{flex:none;width:44px;align-self:stretch;background:#3a3b42 center top/cover no-repeat;display:grid;place-items:center;font:italic 900 20px "Barlow Condensed",Arial,sans-serif;color:#9a9ba4}
+.flf .ph{flex:none;width:44px;align-self:stretch;background:var(--s3) center top/cover no-repeat;display:grid;place-items:center;font:italic 900 20px "Barlow Condensed",Arial,sans-serif;color:#9a9ba4}
 .flf b{flex:1;min-width:0;font:italic 900 17px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.3px;overflow-wrap:anywhere}
 .flg{justify-content:center;padding:3px}.flg svg{display:block;width:100%;height:100%}
 .flf.sel,.flg.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 0 18px rgba(255,255,255,.3);transform:scale(1.02)}
 .flf.m,.flg.m{pointer-events:none;background:#26302b}.flg.m{opacity:.85}
 .flk .flf:not(.m),.flk .flg:not(.m){opacity:.45;pointer-events:none}
-.flbar{height:8px;background:#3a3b42;margin:12px 0 4px}.flbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2));text-decoration:none}
+.flbar{height:8px;background:var(--s3);margin:12px 0 4px}.flbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2));text-decoration:none}
 .flmsg{min-height:22px;margin:6px 0;text-align:center;color:var(--mut);font:700 15px Barlow,Heebo,Arial,sans-serif}
 .flan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.flan div{display:flex;align-items:center;gap:8px;background:#2c2d32;border:1px solid #4d4e55;padding:6px;font:italic 900 15px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase}
+.flan div{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--ln);padding:6px;font:italic 900 15px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase}
 .flan svg{flex:none;width:36px;height:24px;display:block}
 #flinv{position:fixed;z-index:66;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);max-width:560px;margin:0 auto;animation:invUp .45s cubic-bezier(.2,1.2,.3,1) both}
 #flinv[hidden]{display:none}`;

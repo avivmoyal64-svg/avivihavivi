@@ -2,7 +2,7 @@
 (function () {
 "use strict";
 const $ = id => document.getElementById(id);
-const ITEMS = [["home", "🏠", "Home"], ["picks", "🥊", "This week's picks"], ["score", "🏆", "Scoreboard"], ["goat", "🐐", "GOAT list"], ["shop", "🛍️", "Shop"], ["case", "🎁", "Daily case"], ["duel", "⚔️", "Trivia duel"], ["guess", "🕵️", "Guess the fighter"], ["who", "⚡", "Who's Who race"], ["beat", "🥊", "Who Beat Who"], ["party", "🎉", "Party games"], ["flags", "🏁", "Flag Rush"]];
+const ITEMS = [["home", "Home"], ["picks", "This week's picks"], ["score", "Scoreboard"], ["goat", "GOAT list"], ["shop", "Shop"], ["case", "Daily case"], ["duel", "Trivia duel"], ["guess", "Guess the fighter"], ["who", "Who's Who race"], ["beat", "Who Beat Who"], ["party", "Party games"], ["flags", "Flag Rush"]];   /* the key is also the icon name (ico() in index.html) */
 let TAB = "menu", Q = "", built = false;
 const isOpen = () => { const d = $("smd"); return !!(d && d.classList.contains("on")); };
 
@@ -40,7 +40,7 @@ function draw() {
   const me = (typeof NAMES !== "undefined" && NAMES[ME]) || "";
   d.innerHTML = `<div class="smt"><div><b>UFC Fighter Roster</b><small>${esc(me)}${me ? " · " : ""}${typeof coins === "function" && ME ? coins(ME) + " coins" : ""}</small></div><button type="button" class="smx" aria-label="Close menu" onclick="smClose()">✕</button></div>
   <div class="smtb"><button type="button" class="${TAB === "menu" ? "on" : ""}" onclick="smTab('menu')">Menu</button><button type="button" class="${TAB === "users" ? "on" : ""}" onclick="smTab('users')">Users</button></div>
-  <div class="smb">${TAB === "menu" ? ITEMS.map(([k, i, t]) => `<button type="button" class="smi" onclick="smGo('${k}')"><i>${i}</i><span>${esc(t)}</span><em>›</em></button>`).join("") : `<input class="gpq" id="smq" type="search" placeholder="Search a user" autocomplete="off" value="${esc(Q)}" oninput="smSearch(this.value)"><div id="sml"></div>`}</div>`;
+  <div class="smb">${TAB === "menu" ? ITEMS.map(([k, t], n) => `<button type="button" class="smi" style="--i:${n}" onclick="smGo('${k}')"><i>${ico(k)}</i><span>${esc(t)}</span><em>›</em></button>`).join("") + (window.themeRow ? window.themeRow() : "") : `<input class="gpq" id="smq" type="search" placeholder="Search a user" autocomplete="off" value="${esc(Q)}" oninput="smSearch(this.value)"><div id="sml"></div>`}</div>`;
   if (TAB === "users") list();
 }
 function list() {

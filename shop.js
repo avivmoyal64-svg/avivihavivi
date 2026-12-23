@@ -54,7 +54,7 @@ window.shopHtml = function () {
   const th = (SHOP.prof[ME] || {}).theme;
   return `<div class="shwal"><span>Your wallet</span><b>${SHOP.wallet} <i class="coin"></i></b></div>
   <div class="gnote" style="margin-top:6px">Spending coins does not lower your rank.</div>${SHOP.msg ? `<div class="gnote" style="color:#fff;font-weight:700">${SHOP.msg}</div>` : ""}
-  <div class="pgl">Color themes</div><div class="shgrid"><div class="shc own"><div class="shg"><span class="shw" style="background:#d20a0a"></span></div><b>Red</b>${!th ? '<span class="shb on">In use</span>' : '<button type="button" class="shb use" data-k="theme" onclick="shopOff(this.dataset.k)">Use</button>'}</div>${by("theme").map(cardTh).join("")}</div>
+  <div class="pgl">Color themes</div><div class="shgrid sh4"><div class="shc own"><div class="shg"><span class="shw" style="background:linear-gradient(135deg,#fff2cc,#e9c87d 38%,#946829 55%,#c8101d 56%)"></span></div><b>Gold</b>${!th ? '<span class="shb on">In use</span>' : '<button type="button" class="shb use" data-k="theme" onclick="shopOff(this.dataset.k)">Use</button>'}</div>${by("theme").map(cardTh).join("")}</div>
   <div class="pgl">Stickers</div><div class="gnote" style="margin:0 0 8px">A sticker sits next to your name for everyone to see.</div><div class="shgrid shone">${by("sticker").map(cardSt).join("")}</div>`;
 };
 

@@ -22,29 +22,29 @@ function ensure() {
   if ($("bt")) return;
   const st = document.createElement("style");
   st.textContent = `
-#bt{position:fixed;inset:0;z-index:410;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%),#1f2024;color:var(--tx,#f2f2f2);padding-top:env(safe-area-inset-top,0px)}
+#bt{position:fixed;inset:0;z-index:410;display:none;flex-direction:column;background:radial-gradient(800px 460px at 100% 0,rgba(var(--rgb),.22),transparent 60%),radial-gradient(700px 400px at 0 100%,rgba(var(--rgb),.14),transparent 60%),var(--bg);color:var(--tx,#f2f2f2);padding-top:env(safe-area-inset-top,0px)}
 #bt.on{display:flex}
-#bt .pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #4d4e55;background:rgba(31,32,36,.92)}
+#bt .pth{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--gl)}
 #bt .pth h2{margin:0;flex:1;font:italic 900 24px "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:1.2px;background:linear-gradient(90deg,var(--red),var(--red2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-#bt .ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid #6b6c75;color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
+#bt .ptbk{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1px solid var(--ln2);color:#fff;font:700 15px Barlow,Heebo,Arial,sans-serif}
 #bt .ptbk.lv{border-color:var(--red2);color:#ffb4b4}
 #btb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 22px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
-.btcd{display:grid;place-items:center;height:min(52vh,420px);margin:6px 0;background:#2c2d32;border:2px solid #4d4e55;text-align:center;font:italic 900 120px "Barlow Condensed",Arial,sans-serif;color:#fff}
+.btcd{display:grid;place-items:center;height:min(52vh,420px);margin:6px 0;background:var(--s2);border:2px solid var(--ln);text-align:center;font:italic 900 120px "Barlow Condensed",Arial,sans-serif;color:#fff}
 .btcd small{display:block;font:700 16px Barlow,Heebo,Arial,sans-serif;color:var(--mut);letter-spacing:.6px;text-transform:uppercase}
 .btq{margin:4px 0 10px;text-align:center;font:italic 900 26px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.8px}
-.btsr{display:block;margin:6px auto 2px;padding:3px 12px;width:max-content;max-width:100%;background:var(--gold);color:#fff;font:italic 900 20px "Barlow Condensed","Heebo",Arial,sans-serif;letter-spacing:1px}
+.btsr{display:block;margin:6px auto 2px;padding:3px 12px;width:max-content;max-width:100%;background:var(--foil);color:var(--ink);font:italic 900 20px "Barlow Condensed","Heebo",Arial,sans-serif;letter-spacing:1px}
 .btq small{display:block;margin-top:2px;font:15px Barlow,Heebo,Arial,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;color:var(--mut)}
 .btvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#2c2d32;border:2px solid #5a5b63;color:#fff;overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--s2);border:2px solid var(--ln2);color:#fff;overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .btc:active{transform:scale(.98)}
-.btc .ph{display:block;width:100%;aspect-ratio:3/4;background:#3a3b42 center top/cover no-repeat;position:relative}
-.btc .ph.av{display:grid;place-items:center;font:italic 900 72px "Barlow Condensed",Arial,sans-serif;color:#9a9ba4;background:linear-gradient(160deg,#3a3b42,#2a2b30)}
+.btc .ph{display:block;width:100%;aspect-ratio:3/4;background:var(--s3) center top/cover no-repeat;position:relative}
+.btc .ph.av{display:grid;place-items:center;font:italic 900 72px "Barlow Condensed",Arial,sans-serif;color:#9a9ba4;background:linear-gradient(160deg,var(--s3),var(--s2))}
 .btc b{display:block;padding:10px 8px 12px;text-align:center;font:italic 900 22px/1.05 "Barlow Condensed","Heebo",Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;overflow-wrap:anywhere}
 .btc.w{border-color:var(--grn);box-shadow:0 0 24px rgba(47,191,113,.45)}.btc.l{opacity:.55}
 .btc.w .ph::after{content:"BEAT";position:absolute;left:0;right:0;bottom:0;padding:6px;background:#2fbf71e6;text-align:center;font:italic 900 22px "Barlow Condensed",Arial,sans-serif;letter-spacing:2px;color:#08210f}
 .btc.l .ph::after{content:"LOST";position:absolute;left:0;right:0;bottom:0;padding:6px;background:#000a;text-align:center;font:italic 900 22px "Barlow Condensed",Arial,sans-serif;letter-spacing:2px;color:#ddd}
 .btlk .btc:not(.w):not(.l){opacity:.45;pointer-events:none}
-.btbar{height:8px;background:#3a3b42;margin:12px 0 4px}.btbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2));text-decoration:none}
+.btbar{height:8px;background:var(--s3);margin:12px 0 4px}.btbar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--red2));text-decoration:none}
 .btmsg{min-height:22px;margin:6px 0;text-align:center;color:var(--mut);font:700 15px Barlow,Heebo,Arial,sans-serif}
 #btinv{position:fixed;z-index:66;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);max-width:560px;margin:0 auto;animation:invUp .45s cubic-bezier(.2,1.2,.3,1) both}
 #btinv[hidden]{display:none}`;

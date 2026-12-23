@@ -14,6 +14,7 @@
 
   function apply() {
     if (on) root.dataset.ev = "xmas";
+    else if (window.nyOn && window.nyOn()) root.dataset.ev = "ny27";     /* 2027 theme (y27.js) */
     else if (Date.now() < VEND) root.dataset.ev = "ufc335";
     else delete root.dataset.ev;
     var b = document.getElementById("xmb");
@@ -66,15 +67,21 @@
     if (document.getElementById("xmb")) return;
     var b = document.createElement("button");
     b.id = "xmb"; b.type = "button"; b.textContent = "🎄";
-    b.onclick = function () {
-      on = !on;
-      try { localStorage.setItem("ufcxmas", on ? "1" : "0"); } catch (e) {}
-      apply();
-      if (on) burst();
-    };
+    b.onclick = function () { window.xmasSet(!on, b); };
     document.body.appendChild(b);
     apply();
   }
+  // also used by the theme row in the side menu; el = the tapped button (the change opens as a circle from it), quiet = no animation
+  window.xmasSet = function (v, el, quiet) {
+    if (v === on) return;
+    var go = function () {
+      on = v; try { localStorage.setItem("ufcxmas", on ? "1" : "0"); } catch (e) {}
+      if (on && window.nySet) window.nySet(false);
+      apply(); if (!quiet && window.nyPaint) window.nyPaint();
+    };
+    if (!quiet && el && window.fxSwap) window.fxSwap(go, el); else go();
+    if (v && !quiet) burst();
+  };
   // a quick flurry of snow when Christmas is switched on
   function burst() {
     if (reduce) return;

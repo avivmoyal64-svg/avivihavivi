@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap');
-:root{--bg:#1f2024;--tx:#f2f2f2;--mut:#b9b9c0;--dg:#232428;--dg2:#ff3b3b;--gold:#d20a0a}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Barlow:wght@400;600;700&display=swap');
+:root{--bg:#09080b;--s:#131016;--tx:#f7f1e5;--mut:#b5aa98;--gold:#e9c87d;--ln:#3a3227}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.65 Barlow,Arial,sans-serif}
-header{background:var(--dg);border-bottom:3px solid var(--gold);padding:14px 16px}
-header a{color:#fff;font-weight:700;text-decoration:none;letter-spacing:1px}
-main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
-h1{font:700 36px "Barlow Condensed",Impact,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--tx);margin:0 0 4px}
-h1::after{content:"";display:block;width:70px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,#fff,var(--gold))}
-h2{color:var(--tx);font-size:19px;margin:28px 0 6px;border-left:5px solid var(--gold);padding-left:10px}
+body{margin:0;background:radial-gradient(900px 420px at 50% -60px,rgba(233,200,125,.14),transparent 70%),var(--bg);color:var(--tx);font:17px/1.65 Barlow,Arial,sans-serif}
+header{border-bottom:1px solid rgba(233,200,125,.4);padding:16px}
+header a{color:var(--gold);font-weight:700;text-decoration:none;letter-spacing:.06em}
+main{max-width:760px;margin:0 auto;padding:36px 16px 70px}
+h1{font:800 clamp(28px,7vw,42px)/1.15 Cinzel,"Times New Roman",serif;letter-spacing:.03em;color:var(--gold);margin:0 0 10px}
+h1::after{content:"";display:block;width:min(320px,80%);height:1px;margin-top:14px;background:linear-gradient(90deg,var(--gold),transparent)}
+h2{color:var(--gold);font-size:19px;margin:30px 0 6px}
 p,li{color:var(--tx)}small,.mut{color:var(--mut)}
-a{color:var(--dg2)}
-.box{background:#2b2c31;border:1px solid #4d4e55;border-top:4px solid var(--gold);border-radius:12px;padding:16px;margin:16px 0}
-input,textarea{width:100%;padding:11px;border:2px solid var(--dg);border-radius:10px;font:inherit;margin:6px 0;background:#fff}
-button{background:linear-gradient(90deg,var(--dg),var(--dg2));color:#fff;border:1px solid #d20a0a;border-radius:10px;padding:11px 20px;font:700 15px Arial;cursor:pointer}
+a{color:var(--gold)}
+.box{background:var(--s);border:1px solid rgba(233,200,125,.4);padding:18px;margin:18px 0}
+input,textarea{width:100%;padding:13px;border:1px solid #6e5b3b;font:inherit;margin:6px 0;background:#0d0b10;color:var(--tx)}
+button{background:linear-gradient(100deg,#946829,#e9c87d 26%,#fff2cc 46%,#e9c87d 62%,#946829);color:#1c1304;border:0;padding:13px 24px;font:700 16px Barlow,Arial,sans-serif;cursor:pointer}
 .hp{position:absolute;left:-9999px}
